@@ -12,7 +12,7 @@
 .swiftpm/
 migrate_working_dir/
 *.env
-
+.dart_tool/
 # IntelliJ related
 *.iml
 *.ipr
