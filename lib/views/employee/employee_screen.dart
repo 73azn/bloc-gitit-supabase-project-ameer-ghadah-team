@@ -7,6 +7,7 @@ import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/views/employee/widgets/important_task_widget.dart';
 
 final _showOnly = ['pending', 'in_progress'];
+final _finishedOnly = ['completed', 'cancelled'];
 
 class EmployeeScreen extends StatelessWidget {
   MainUser mainUser;
@@ -14,6 +15,8 @@ class EmployeeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    //this might be removed after the bloc
+    //}{}{}{}{}{}{}{}{screen items structure}{}{}{}{}{}{}{}{}{}{
     List<TasksModel> importantTasks = mainUser.tasks
         .where((e) => e.priority == 'urgent' && _showOnly.contains(e.status))
         .toList();
@@ -21,13 +24,17 @@ class EmployeeScreen extends StatelessWidget {
     List<TasksModel> otherTasks = mainUser.tasks
         .where((e) => _showOnly.contains(e.status))
         .toList();
-
+    List<TasksModel> completed = mainUser.tasks
+        .where((element) => _finishedOnly.contains(element.status))
+        .toList();
+    double percent = completed.length / mainUser.tasks.length;
+    //}{}{}{}{}{}{}{}{screen items structure}{}{}{}{}{}{}{}{}{}{
     return Scaffold(
       appBar: AppBar(
         title: Row(
           spacing: 16,
           children: [
-            CircleAvatar(child: Icon(Icons.person), radius: 24),
+            CircleAvatar(radius: 24, child: Icon(Icons.person)),
             Column(
               children: [
                 Text("Hello!", style: TextStyle(fontSize: 16)),
@@ -110,10 +117,10 @@ class EmployeeScreen extends StatelessWidget {
                         lineWidth: 10,
                         circularStrokeCap: CircularStrokeCap.round,
                         radius: 44,
-                        percent: 0.85,
+                        percent: percent / 100,
                         reverse: true,
                         center: Text(
-                          "85%",
+                          "${percent}%",
                           style: TextStyle(
                             color: Color(0xFFEEE9FF),
                             fontSize: 18,
