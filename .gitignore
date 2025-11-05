@@ -11,8 +11,7 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
-*.env
-.dart_tool/
+.env
 # IntelliJ related
 *.iml
 *.ipr

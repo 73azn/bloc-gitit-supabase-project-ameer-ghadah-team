@@ -1,5 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:task_management/common/main_user_utils.dart';
+import 'package:task_management/core/models/profile/profile_model.dart';
 
 class AuthService {
   final supabase = Supabase.instance.client;
@@ -7,14 +9,12 @@ class AuthService {
     try {
       final AuthResponse res = await Supabase.instance.client.auth
           .signInWithPassword(email: email, password: password);
-      final Session? session = res.session;
-      final User? user = res.user;
 
-      if (user == null || session == null) {
-        throw (FormatException("Login failed"));
+      final User? user = res.user;
+      if (user == null) {
+        throw Exception('Sign up failed');
       }
-      GetIt.I.registerSingleton<Session>(session);
-      GetIt.I.registerSingleton<User>(user);
+      await MainUserUtils.init(user);
       return true;
     } catch (e) {
       return false;
@@ -39,7 +39,7 @@ class AuthService {
         'id': user.id,
         'full_name': fullName,
       });
-
+      await MainUserUtils.init(user);
       return true;
     } catch (e) {
       return false;

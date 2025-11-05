@@ -18,6 +18,7 @@ class SigninScreen extends StatelessWidget {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthSuccessState) {
+          print('object');
           Utils.snackBar(context, state.message);
           context.go('/');
         } else if (state is AuthFailureState) {

@@ -1,13 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:percent_indicator/flutter_percent_indicator.dart';
 import 'package:task_management/common/widgets/task_widget.dart';
+import 'package:task_management/core/models/main_user/mainuser.dart';
+import 'package:task_management/core/models/profile/profile_model.dart';
+import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/views/employee/widgets/important_task_widget.dart';
 
+final _showOnly = ['pending', 'in_progress'];
+
 class EmployeeScreen extends StatelessWidget {
-  const EmployeeScreen({super.key});
+  MainUser mainUser;
+  EmployeeScreen({super.key, required this.mainUser});
 
   @override
   Widget build(BuildContext context) {
+    List<TasksModel> importantTasks = mainUser.tasks
+        .where((e) => e.priority == 'urgent' && _showOnly.contains(e.status))
+        .toList();
+
+    List<TasksModel> otherTasks = mainUser.tasks
+        .where((e) => _showOnly.contains(e.status))
+        .toList();
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -18,7 +32,7 @@ class EmployeeScreen extends StatelessWidget {
               children: [
                 Text("Hello!", style: TextStyle(fontSize: 16)),
                 Text(
-                  "user",
+                  mainUser.profile.fullName!,
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
                 ),
               ],
@@ -27,7 +41,7 @@ class EmployeeScreen extends StatelessWidget {
         ),
         actions: [
           Padding(
-            padding: const EdgeInsets.only(right: 16),
+            padding: EdgeInsets.only(right: 16),
             child: Icon(Icons.notifications),
           ),
         ],
@@ -38,7 +52,7 @@ class EmployeeScreen extends StatelessWidget {
         spacing: 16,
         children: [
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: EdgeInsets.all(16.0),
             child: Container(
               decoration: BoxDecoration(
                 color: Color(0xFF5F33E1),
@@ -114,7 +128,7 @@ class EmployeeScreen extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Text(
               "Important tasks",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -123,24 +137,25 @@ class EmployeeScreen extends StatelessWidget {
 
           SizedBox(
             height: 100,
-
-            child: ListView.separated(
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (BuildContext context, int index) {
-                return SizedBox(width: 16);
-              },
-              separatorBuilder: (BuildContext context, int index) {
-                return ImportantTaskWidget(
-                  name: "name",
-                  desc: "desccccccccccccccccccccccccccc",
-                );
-              },
-              itemCount: 5,
-            ),
+            child: importantTasks.isEmpty
+                ? Text("look at other tasks")
+                : ListView.separated(
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (BuildContext context, int index) {
+                      return ImportantTaskWidget(
+                        name: importantTasks[index].title,
+                        desc: importantTasks[index].description,
+                      );
+                    },
+                    separatorBuilder: (BuildContext context, int index) {
+                      return SizedBox(width: 16);
+                    },
+                    itemCount: importantTasks.length,
+                  ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: Text(
               "All tasks",
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -151,12 +166,15 @@ class EmployeeScreen extends StatelessWidget {
             child: ListView.separated(
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               itemBuilder: (context, index) {
-                return TaskWidget();
+                return ImportantTaskWidget(
+                  name: otherTasks[index].title,
+                  desc: otherTasks[index].title,
+                );
               },
               separatorBuilder: (context, index) {
                 return SizedBox(height: 16);
               },
-              itemCount: 100,
+              itemCount: otherTasks.length,
             ),
           ),
         ],

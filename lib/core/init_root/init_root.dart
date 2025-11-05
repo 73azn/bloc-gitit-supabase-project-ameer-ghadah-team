@@ -16,9 +16,6 @@ Future<void> setupInit() async {
 
   GetStorage box = GetStorage();
 
-  GetIt.I.registerSingleton<SupabaseIntegration>(
-    SupabaseIntegration(supabase: Supabase.instance.client),
-  );
-
+  
   GetIt.I.registerSingleton<LocalData>(LocalData(boxStorage: box));
 }
