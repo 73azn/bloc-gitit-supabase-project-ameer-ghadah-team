@@ -46,7 +46,11 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
+<<<<<<< HEAD
 		cAiqOfR2+OWJQRSXmOa1CfYF2K8=
+=======
+		PxryTF2V54Uv82Ra7bCFchiBOTI=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -54,15 +58,23 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
+<<<<<<< HEAD
 		LoMynRfj53rhe4cpHQ3FGBMXLMg=
+=======
+		cMK/POQNS6u9WVMRopqj9OuqKO8=
+		</data>
+		<key>Frameworks/App.framework/flutter_assets/.env</key>
+		<data>
+		VcNGXvtwbq1wkk98aTly2PtCtEA=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
-		21tVqbIV90TbglF4ZJhNBz8uj4w=
+		trMQ2ewf9xgJ9XW5qvqliE9y9Co=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<data>
-		vyGp6PvFo4RvsFtPoIWeCReyIC8=
+		QYjbbOQV0u/JxGymnt907zlOZ5A=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
 		<data>
@@ -70,7 +82,11 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NOTICES.Z</key>
 		<data>
+<<<<<<< HEAD
 		cbsxwCKrjCZqQaCFFMf70JUo6e8=
+=======
+		Ah1XPCdh0sX4fKZg3Kgm0iM7wxE=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json</key>
 		<data>
@@ -86,7 +102,11 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
+<<<<<<< HEAD
 		yerBKOsHyX4v/DM9Y6RCY31OWwM=
+=======
+		JQcGzM3WJripo1I+x3w6UQSFTlI=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/shaders/ink_sparkle.frag</key>
 		<data>
@@ -202,7 +222,11 @@
 		</data>
 		<key>Frameworks/app_links.framework/app_links</key>
 		<data>
+<<<<<<< HEAD
 		zDs+Nc7u8FmPhFu72KGE9K/nKtM=
+=======
+		QxNDG8/4VXIjvVcLEehf9LCrRh8=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/app_links.framework/app_links_ios_privacy.bundle/Info.plist</key>
 		<data>
@@ -222,7 +246,11 @@
 		</data>
 		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation</key>
 		<data>
+<<<<<<< HEAD
 		wcV5LdTd1Zu0JoIPlobouZqiEHI=
+=======
+		ldZI1uBJdhp1UyMMhzUL94AWlMo=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/Info.plist</key>
 		<data>
@@ -242,7 +270,11 @@
 		</data>
 		<key>Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation</key>
 		<data>
+<<<<<<< HEAD
 		6cUwMOXjJWPKYkEIsFWtEuu2piA=
+=======
+		Ns5umHz29zcUA37ZHrYHpl2Ch/I=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation_privacy.bundle/Info.plist</key>
 		<data>
@@ -262,7 +294,11 @@
 		</data>
 		<key>Frameworks/url_launcher_ios.framework/url_launcher_ios</key>
 		<data>
+<<<<<<< HEAD
 		+wj2WF32XwzySDPuXkLDh7/8bQY=
+=======
+		Vp9ekUtCRBo9RdTw+A+tAHg2tKw=
+>>>>>>> ghadah
 		</data>
 		<key>Frameworks/url_launcher_ios.framework/url_launcher_ios_privacy.bundle/Info.plist</key>
 		<data>
@@ -274,7 +310,11 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
+<<<<<<< HEAD
 		tjtAF3UescCif7CTx5DtWsTx5lY=
+=======
+		sX0uHBZkZYeRQUrqbwg1l+b9F3E=
+>>>>>>> ghadah
 		</data>
 		<key>PkgInfo</key>
 		<data>
@@ -286,7 +326,11 @@
 		</data>
 		<key>__preview.dylib</key>
 		<data>
+<<<<<<< HEAD
 		yyogq2OdWb6bB8i8Ebl8U7gLZ9M=
+=======
+		TzEjNiCZ2f5x6DBmN6Q4LJmhDZI=
+>>>>>>> ghadah
 		</data>
 	</dict>
 	<key>files2</key>
@@ -365,7 +409,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			et5X8dwRen7DKzxNU74QEsOsd791O+61Tg05E1PhM04=
+=======
+			aeriHY7vPQ8f7i5JH/KMlwNtPGjwrfgYIS/SkSU5tcs=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -379,21 +427,32 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			dFVn1ufH9/2txhOEu2bS8gNIFI0F3YcZ/i/gpNHXkTc=
+=======
+			6OBNZnrd8h1XE22ZjP99AGpWtmzV1YLJKKBnPVqQflU=
+			</data>
+		</dict>
+		<key>Frameworks/App.framework/flutter_assets/.env</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			har9Ef2PghBVnhs9Vr/yG/ljiW5fpGTcGrDmZnvGXIA=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9WbMb8zGVzZcAZeszzp9b4D4Ugn/Zm/3dPTcvFJKqEI=
+			LrWroQtozdbAymx7o3IPSMYRfcxO2PUPG9Rd3KfeBuY=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			RBNvo1WzZ4oRRq0W9+hknpT7T8If536DEMBg9hyq/4o=
+			Ok2fr9u4LP7XvpMhueex1FCw9/qZZ5/LhEOJ7BBJ36I=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/FontManifest.json</key>
@@ -407,7 +466,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			BKwye1e1/QLMzovOy5i2S84ykKzMtsFzTyenGOXcaI0=
+=======
+			BOKraYWHKr5Erw3m/K82sFNga6hca6Up5dzwbIm6U84=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/NativeAssetsManifest.json</key>
@@ -435,7 +498,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			EmivDc9hxRYPft0FD5A7AJPB5nlXZpnqfO6guH8qjTk=
+=======
+			vaGpbFq1H/UBd3oy+PE9Be651vWrISKpaYoge7qhXu0=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/shaders/ink_sparkle.frag</key>
@@ -638,7 +705,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			cDljkEUavHaQ5yreNmZH18pD1+zaqQC11nlCfD2sBXE=
+=======
+			dRhPQ5lNCbmyyMjzX5ijW0NGQkUH4ujgBgVXhyKJv/4=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/app_links.framework/app_links_ios_privacy.bundle/Info.plist</key>
@@ -673,7 +744,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			ODcaLmTOz4Sd4i1sGKW5RAycxToonYSnysbylWe/od0=
+=======
+			gRUXMfl6xPxLZGrGlRjAphubyVGOMAbkCzR/lVy3Lq0=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/path_provider_foundation.framework/path_provider_foundation_privacy.bundle/Info.plist</key>
@@ -708,7 +783,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			Qm0F/ibf5HRZq5rhE6kDlRvxKLJcSZEzzdYs32YnWnM=
+=======
+			pGeWXQdX92IsVTp1kSG9mC4xUEtuF9/PpSUpbUDnXHg=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/shared_preferences_foundation.framework/shared_preferences_foundation_privacy.bundle/Info.plist</key>
@@ -743,7 +822,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			AqGqzVVaUAQlDe/y8tSINqVTOOzk7ZemNdUt+AjkcAU=
+=======
+			BHyvqWFA50HgoahqFecDrYCHBOavpC6pWPNiGSJOG1Y=
+>>>>>>> ghadah
 			</data>
 		</dict>
 		<key>Frameworks/url_launcher_ios.framework/url_launcher_ios_privacy.bundle/Info.plist</key>
@@ -771,7 +854,11 @@
 		<dict>
 			<key>hash2</key>
 			<data>
+<<<<<<< HEAD
 			PCqwHtvkI1f4e5Vmlzqd1Z227R5blw0QWyEE0k1PfUc=
+=======
+			vOis+6rG1r13cbUMprB3IaPtUtxIkAVwFl09H4OIhLM=
+>>>>>>> ghadah
 			</data>
 		</dict>
 	</dict>

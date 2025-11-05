@@ -21,29 +21,28 @@ class AuthService {
     }
   }
 
-Future<bool> signup({
-  required String email,
-  required String password,
-  required String fullName,
-}) async {
-  try {
-    final AuthResponse res = await Supabase.instance.client.auth.signUp(
-      email: email,
-      password: password,
-    );
+  Future<bool> signup({
+    required String email,
+    required String password,
+    required String fullName,
+  }) async {
+    try {
+      final AuthResponse res = await Supabase.instance.client.auth.signUp(
+        email: email,
+        password: password,
+      );
 
-    final user = res.user;
-    if (user == null) throw Exception('Sign up failed');
+      final user = res.user;
+      if (user == null) throw Exception('Sign up failed');
 
-    await supabase.from('profiles').insert({
-      'id': user.id,       
-      'full_name': fullName, 
-    });
+      await supabase.from('profiles').insert({
+        'id': user.id,
+        'full_name': fullName,
+      });
 
-    return true;
-  } catch (e) {
-    return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
-}
-
 }

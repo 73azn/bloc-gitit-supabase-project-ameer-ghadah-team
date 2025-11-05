@@ -15,7 +15,9 @@ sealed class AuthEvent extends Equatable{
 ///////////////////////////////////////////////////////////////////////////////
 
 class AuthSignUpEvent extends AuthEvent {
+  @override
   final String email;
+  @override
   final String password;
 
   const AuthSignUpEvent(this.email, this.password);
@@ -24,7 +26,9 @@ class AuthSignUpEvent extends AuthEvent {
 ///////////////////////////////////////////////////////////////////////////////
 
 class AuthLoginEvent extends AuthEvent {
+  @override
   final String email;
+  @override
   final String password;
 
   const AuthLoginEvent(this.email, this.password);
