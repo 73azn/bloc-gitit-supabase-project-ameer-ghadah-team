@@ -7,7 +7,7 @@ part 'auth_event.dart';
 part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
-    final AuthService authService;
+  final AuthService authService;
   AuthBloc(this.authService) : super(AuthInitial()) {
     on<AuthSignUpEvent>(_onSignup);
     on<AuthLoginEvent>(_onLogin);
@@ -16,8 +16,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _onSignup(AuthEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoadingState());
     final success = await authService.signup(
-       email: event.email,
-      password: event.password, 
+      email: event.email,
+      password: event.password,
       fullName: '',
     );
     if (success) {
@@ -27,10 +27,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  Future<void> _onLogin(
-    AuthLoginEvent event,
-    Emitter<AuthState> emit,
-  ) async {
+  Future<void> _onLogin(AuthLoginEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoadingState());
     final success = await authService.login(
       email: event.email,

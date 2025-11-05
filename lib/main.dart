@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:task_management/core/init_root/init_root.dart';
+import 'package:task_management/core/router/router.dart';
 import 'package:task_management/presenters/supabase/auth_service.dart';
 import 'package:task_management/views/auth/screens/signin_screen.dart';
 
@@ -35,6 +36,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: SigninScreen(), debugShowCheckedModeBanner: false);
+    return MaterialApp.router(routerConfig: AppRouter.config);
   }
 }
