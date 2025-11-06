@@ -1,10 +1,9 @@
 //import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:task_management/core/init_root/init_root.dart';
 import 'package:task_management/core/router/router.dart';
-import 'package:task_management/presenters/supabase/auth_service.dart';
-import 'package:task_management/views/auth/screens/signin_screen.dart';
+import 'package:task_management/views/employee/screens/employee_screen.dart';
+import 'package:task_management/views/manager/screens/manager_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,6 +35,9 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(routerConfig: AppRouter.config);
+    return MaterialApp(
+      home: EmployeeScreen(),
+      debugShowCheckedModeBanner: false,
+    );
   }
 }

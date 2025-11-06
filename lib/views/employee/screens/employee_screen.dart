@@ -9,11 +9,17 @@ class EmployeeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Color(0xFFEEEEEE),
       appBar: AppBar(
+        backgroundColor: Color(0xFFEEEEEE),
         title: Row(
           spacing: 16,
           children: [
-            CircleAvatar(child: Icon(Icons.person), radius: 24),
+            CircleAvatar(
+              backgroundColor: Color(0xFFFBF3D5),
+              radius: 24,
+              child: Icon(Icons.person, color: Color(0xFFA2AF9B)),
+            ),
             Column(
               children: [
                 Text("Hello!", style: TextStyle(fontSize: 16)),
@@ -41,7 +47,7 @@ class EmployeeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16.0),
             child: Container(
               decoration: BoxDecoration(
-                color: Color(0xFF5F33E1),
+                color: Color(0xFF777C6D),
                 borderRadius: BorderRadius.all(Radius.circular(28)),
               ),
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),

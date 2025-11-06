@@ -3,8 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/common/utils.dart';
 import 'package:task_management/presenters/bloc/auth/auth_bloc.dart';
-import 'package:task_management/presenters/supabase/auth_service.dart';
-import 'package:task_management/views/auth/screens/signup_screen.dart';
 
 class SigninScreen extends StatelessWidget {
   SigninScreen({super.key});

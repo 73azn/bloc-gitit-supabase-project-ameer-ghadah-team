@@ -13,7 +13,7 @@ class ImportantTaskWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       height: 116,
       decoration: BoxDecoration(
-        color: Color(0xFFE7F3FF),
+        color: Color(0xFFD6DAC8),
         borderRadius: BorderRadius.all(Radius.circular(18)),
       ),
       child: Row(
@@ -34,7 +34,7 @@ class ImportantTaskWidget extends StatelessWidget {
             ),
           ),
           CircleAvatar(
-            backgroundColor: Color(0xFFFFFFFFF),
+            backgroundColor: Color(0xfffffffff),
             child: Icon(Icons.label_important, color: Color(0xFF0087FF)),
           ),
         ],

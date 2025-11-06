@@ -5,7 +5,7 @@ import 'package:task_management/presenters/bloc/auth/auth_bloc.dart';
 import 'package:task_management/presenters/supabase/auth_service.dart';
 import 'package:task_management/views/auth/screens/signin_screen.dart';
 import 'package:task_management/views/auth/screens/signup_screen.dart';
-import 'package:task_management/views/employee/employee_screen.dart';
+import 'package:task_management/views/employee/screens/employee_screen.dart';
 
 abstract class AppRouter {
   static final GoRouter config = GoRouter(
