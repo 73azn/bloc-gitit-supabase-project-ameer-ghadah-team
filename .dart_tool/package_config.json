@@ -176,6 +176,12 @@
       "languageVersion": "3.4"
     },
     {
+      "name": "cupertino_icons",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/cupertino_icons-1.0.8",
+      "packageUri": "lib/",
+      "languageVersion": "3.1"
+    },
+    {
       "name": "dart_style",
       "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/dart_style-3.1.2",
       "packageUri": "lib/",
@@ -246,6 +252,12 @@
       "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/flutter_lints-5.0.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
+    },
+    {
+      "name": "flutter_sticky_header",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/flutter_sticky_header-0.8.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.17"
     },
     {
       "name": "flutter_test",
@@ -332,6 +344,12 @@
       "languageVersion": "3.0"
     },
     {
+      "name": "hive_ce",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/hive_ce-2.15.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
+    },
+    {
       "name": "http",
       "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/http-0.13.6",
       "packageUri": "lib/",
@@ -350,10 +368,28 @@
       "languageVersion": "3.4"
     },
     {
+      "name": "hydrated_bloc",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/hydrated_bloc-10.1.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.14"
+    },
+    {
+      "name": "intl",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/intl-0.20.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.3"
+    },
+    {
       "name": "io",
       "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/io-1.0.5",
       "packageUri": "lib/",
       "languageVersion": "3.4"
+    },
+    {
+      "name": "isolate_channel",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/isolate_channel-0.2.2+1",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
     },
     {
       "name": "js",
@@ -740,6 +776,12 @@
       "languageVersion": "3.3"
     },
     {
+      "name": "synchronized",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/synchronized-3.4.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
+    },
+    {
       "name": "term_glyph",
       "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/term_glyph-1.2.2",
       "packageUri": "lib/",
@@ -816,6 +858,12 @@
       "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/uuid-3.0.7",
       "packageUri": "lib/",
       "languageVersion": "2.12"
+    },
+    {
+      "name": "value_layout_builder",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/value_layout_builder-0.5.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.17"
     },
     {
       "name": "vector_math",

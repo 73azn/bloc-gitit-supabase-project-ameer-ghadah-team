@@ -49,4 +49,24 @@ abstract class MainUserUtils {
         .eq('id', user.id);
     return ProfileModel.fromJson(supa.first);
   }
+
+  static Future<TasksModel> acceptTask(TasksModel task) async {
+    task.status = "in_progress";
+
+    await Supabase.instance.client
+        .from('tasks')
+        .update(task.toJson())
+        .eq('id', task.id);
+    return task;
+  }
+
+  static Future<TasksModel> acceptDone(TasksModel task) async {
+    task.status = "in_progress";
+
+    await Supabase.instance.client
+        .from('tasks')
+        .update(task.toJson())
+        .eq('id', task.id);
+    return task;
+  }
 }

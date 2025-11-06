@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 abstract class Utils {
   static snackBar(
@@ -17,5 +18,11 @@ abstract class Utils {
         ),
       ),
     );
+  }
+
+  static String dateFormater(String date) {
+    DateFormat parser = DateFormat("yyyy-MM-dd'T'HH:mm:ss");
+    date = DateFormat('MMM d h:mm a').format(parser.parse(date));
+    return date;
   }
 }

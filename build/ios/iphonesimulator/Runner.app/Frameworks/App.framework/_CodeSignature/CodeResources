@@ -14,19 +14,19 @@
 		</data>
 		<key>flutter_assets/AssetManifest.bin</key>
 		<data>
-		trMQ2ewf9xgJ9XW5qvqliE9y9Co=
+		NpL5UjXeVG1BWX+rw2EPK4Pw19g=
 		</data>
 		<key>flutter_assets/AssetManifest.json</key>
 		<data>
-		QYjbbOQV0u/JxGymnt907zlOZ5A=
+		g8CEJwwUlU0kszUchIf0Tokvems=
 		</data>
 		<key>flutter_assets/FontManifest.json</key>
 		<data>
-		+D1xbIOooc3ypce1+jh+mmLy1J0=
+		vKJkVIcw+LGHFnKJGwrQwCREv68=
 		</data>
 		<key>flutter_assets/NOTICES.Z</key>
 		<data>
-		wBZVTPjUA3U9uNQPN40fSmZY7Og=
+		SrbspbfmiHbMoZIMkxgnacTOLFI=
 		</data>
 		<key>flutter_assets/NativeAssetsManifest.json</key>
 		<data>
@@ -42,7 +42,11 @@
 		</data>
 		<key>flutter_assets/kernel_blob.bin</key>
 		<data>
-		nF0ZR2VBoS08/gvc4pMQxImO9Qs=
+		8gWiV+6hAUoopy0fUGiiF7lnWhg=
+		</data>
+		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
+		<data>
+		Bvk+P1ykE1PGRdktwgwDyz6AOqM=
 		</data>
 		<key>flutter_assets/shaders/ink_sparkle.frag</key>
 		<data>
@@ -66,28 +70,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			LrWroQtozdbAymx7o3IPSMYRfcxO2PUPG9Rd3KfeBuY=
+			UDLq2wsfg0gezuRGrCSOjRliMKBWLDucijk9KRFZo9k=
 			</data>
 		</dict>
 		<key>flutter_assets/AssetManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Ok2fr9u4LP7XvpMhueex1FCw9/qZZ5/LhEOJ7BBJ36I=
+			nO50He5UgyE2GCu4yiSpO+A9gvQrxKPQ7LEK9WrR99s=
 			</data>
 		</dict>
 		<key>flutter_assets/FontManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KLHrKz0uGtYLjIsPkQCxzL9JL3+pf1vrtR6pfnOSbn0=
+			zX4DZFvESy3Ue3y2JvUcTsv1Whl6t3JBYotHrBZfviE=
 			</data>
 		</dict>
 		<key>flutter_assets/NOTICES.Z</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			t+uJfaxJJ1lQHzK+DDTdCUJJjHYpZd8VDLd2pwkNUtY=
+			GkPFUKIuwbeJCGARigDgMWzKiRIFM9jCxuu3TLUsrOw=
 			</data>
 		</dict>
 		<key>flutter_assets/NativeAssetsManifest.json</key>
@@ -115,7 +119,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			NCn48SIapn/SRm3aM89A7ow4H+nQC0DdR6oj3yANsm8=
+			gzFJnenHFYknWYBwQK376uDVDleZMnUpC6YmPPz4ot8=
+			</data>
+		</dict>
+		<key>flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Z8RP6Rg7AC553ef2l34piGYcmj5KPF/OloeH79vtgjw=
 			</data>
 		</dict>
 		<key>flutter_assets/shaders/ink_sparkle.frag</key>

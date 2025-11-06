@@ -14,11 +14,7 @@ abstract class AppRouter {
   static final GoRouter config = GoRouter(
     initialLocation: '/auth/login',
     routes: <RouteBase>[
-      GoRoute(
-        path: '/employee',
-        builder: (context, state) =>
-            EmployeeScreen(mainUser: GetIt.I.get<MainUser>()),
-      ),
+      GoRoute(path: '/employee', builder: (context, state) => EmployeeScreen()),
       GoRoute(path: '/manager', builder: (context, state) => SigninScreen()),
 
       ShellRoute(

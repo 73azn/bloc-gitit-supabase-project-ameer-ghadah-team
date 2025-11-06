@@ -23,6 +23,10 @@ dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.9.0
   freezed: ^3.2.3
+  intl: ^0.20.2
+  cupertino_icons: ^1.0.8
+  flutter_sticky_header: ^0.8.0
+  hydrated_bloc: ^10.1.1
 
   
 dev_dependencies:
