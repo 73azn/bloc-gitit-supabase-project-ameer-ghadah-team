@@ -6,7 +6,7 @@
 	<dict>
 		<key>Headers/url_launcher_ios-Swift.h</key>
 		<data>
-		Fbuzkq1n7Svznrvz8gEzxKVNCB8=
+		VqZcAr5mrwHk8U24iRjkqC04APQ=
 		</data>
 		<key>Headers/url_launcher_ios-umbrella.h</key>
 		<data>
@@ -14,7 +14,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		p9knDUn+lrOcoyL5xfQKXlw0ZBc=
+		bk/oDj0zyicXJl1Jlq+rLv7pS9Y=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -22,11 +22,11 @@
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		m/cs2smGZgRQ6AkawkpoNi7z95s=
+		FLJjwG8bH35uCvNcuL++rPd2e9g=
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		14atfLZMQbYJYVHHrrIbAKRY6z0=
+		LN56PPSTCYUpg1w3hZtBUTY19F8=
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -34,11 +34,11 @@
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		8uvnFLPdupql+Choqe/dg5/20sU=
+		950kHYOzC0L7sNeZYM8nK2COfKA=
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		v/Mb+BJnIX3pp5jwQ0oRlY7gfSk=
+		10IfyXUrW+Iw05s5XRAEr5iwPkA=
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
@@ -46,15 +46,15 @@
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		y9RSng3fZLPbRIaVsywwJ5oI+BA=
+		hWfJxxN6CZboPPzb41aOHxFXnqc=
 		</data>
 		<key>Modules/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		kXeabJoAgfqMstaxM1KHi8R81sY=
+		ol0WCI02ERYmF5Ope7xftB6zaT0=
 		</data>
 		<key>url_launcher_ios_privacy.bundle/Info.plist</key>
 		<data>
-		OsYwPdl3tDZi3ezpi7H49zYCziw=
+		NOBKMa/H6KhHqVvmtV1gwAg9cUw=
 		</data>
 		<key>url_launcher_ios_privacy.bundle/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -67,7 +67,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			uHL9JUJflzwhujaXMk9j1jWkv6TAheMecpqSRRy3fnI=
+			BUVqB1cy5cYXsCz8uDdiLUSVBe580eL/DviaaMNUHVM=
 			</data>
 		</dict>
 		<key>Headers/url_launcher_ios-umbrella.h</key>
@@ -88,14 +88,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			engVkUkDOzryLPnWD898AbundANMzGqdM5rIS2n/eEA=
+			+WorQoh/AoT+ipqkQvze4del1h0h0Xt3C16OmcUjPMQ=
 			</data>
 		</dict>
 		<key>Modules/url_launcher_ios.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7SHRi+3nSy2qdZTNmwuiqWkO0sI7VGvBCGs/UXZdJCE=
+			QZFmo/hltDfW0AhAlkKgzrDOnuq/mrA01BtJP4i1qPM=
 			</data>
 		</dict>
 		<key>Modules/url_launcher_ios.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
@@ -109,14 +109,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OzUySYwzRN7+pd/zBNfEI39ueOhe607USmbJdbDE5gA=
+			WMIppWqXoBM0QJSekY6izJHpgvp+03/Iq4T1L6ONp7M=
 			</data>
 		</dict>
 		<key>Modules/url_launcher_ios.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			3OVzDLN50hwExVosJXH3SfURG1zl7niVEiczpKEy9gU=
+			4kZP+1NJRUkksF/sTV0zfQQq77304YBr73n22f+7BnQ=
 			</data>
 		</dict>
 		<key>Modules/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
@@ -130,21 +130,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			gxdJk22w8q5UOrhwVDN+BS42l9vdt6OZQ9kmwsM2SWs=
+			7HqL72gqhKvFR5/+D+Mn/7A4zf3pfpf6GqOf8mlstYM=
 			</data>
 		</dict>
 		<key>Modules/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			R0ZFuvHfRKAdo5OlR/88doZYk4KanPeV10G3c+lzXNk=
+			zSCZWdWnW3P9F6rpyjDCS7oQqvWDrTrc3tRVJj2kZUg=
 			</data>
 		</dict>
 		<key>url_launcher_ios_privacy.bundle/Info.plist</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			oSqoUc/LtPdXa5qsSwBLP3XbywQIEHUM2prCXb3paUc=
+			CBWsMViAc7U6c2oYzWdvNYTlYl9xNFbf8aTgPmGZrUM=
 			</data>
 		</dict>
 		<key>url_launcher_ios_privacy.bundle/PrivacyInfo.xcprivacy</key>

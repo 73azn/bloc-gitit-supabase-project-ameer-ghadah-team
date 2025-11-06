@@ -29,9 +29,25 @@
       ],
       "devDependencies": [
         "build_runner",
+        "dart_mappable_builder",
         "flutter_lints",
         "flutter_test",
         "json_serializable"
+      ]
+    },
+    {
+      "name": "dart_mappable_builder",
+      "version": "4.6.1",
+      "dependencies": [
+        "analyzer",
+        "ansicolor",
+        "build",
+        "collection",
+        "dart_mappable",
+        "dart_style",
+        "glob",
+        "path",
+        "source_gen"
       ]
     },
     {
@@ -112,54 +128,6 @@
         "stream_channel",
         "test_api",
         "vector_math"
-      ]
-    },
-    {
-      "name": "hydrated_bloc",
-      "version": "10.1.1",
-      "dependencies": [
-        "bloc",
-        "hive_ce",
-        "meta",
-        "synchronized"
-      ]
-    },
-    {
-      "name": "flutter_sticky_header",
-      "version": "0.8.0",
-      "dependencies": [
-        "flutter",
-        "value_layout_builder"
-      ]
-    },
-    {
-      "name": "cupertino_icons",
-      "version": "1.0.8",
-      "dependencies": []
-    },
-    {
-      "name": "intl",
-      "version": "0.20.2",
-      "dependencies": [
-        "clock",
-        "meta",
-        "path"
-      ]
-    },
-    {
-      "name": "freezed",
-      "version": "3.2.3",
-      "dependencies": [
-        "analyzer",
-        "build",
-        "build_config",
-        "collection",
-        "dart_style",
-        "freezed_annotation",
-        "json_annotation",
-        "meta",
-        "pub_semver",
-        "source_gen"
       ]
     },
     {
@@ -299,14 +267,6 @@
       ]
     },
     {
-      "name": "source_helper",
-      "version": "1.3.8",
-      "dependencies": [
-        "analyzer",
-        "source_gen"
-      ]
-    },
-    {
       "name": "source_gen",
       "version": "4.0.2",
       "dependencies": [
@@ -322,32 +282,20 @@
       ]
     },
     {
-      "name": "pubspec_parse",
-      "version": "1.5.0",
-      "dependencies": [
-        "checked_yaml",
-        "collection",
-        "json_annotation",
-        "pub_semver",
-        "yaml"
-      ]
-    },
-    {
-      "name": "pub_semver",
-      "version": "2.2.0",
-      "dependencies": [
-        "collection"
-      ]
-    },
-    {
       "name": "path",
       "version": "1.9.1",
       "dependencies": []
     },
     {
-      "name": "meta",
-      "version": "1.16.0",
-      "dependencies": []
+      "name": "glob",
+      "version": "2.1.3",
+      "dependencies": [
+        "async",
+        "collection",
+        "file",
+        "path",
+        "string_scanner"
+      ]
     },
     {
       "name": "dart_style",
@@ -364,14 +312,9 @@
       ]
     },
     {
-      "name": "build_config",
-      "version": "1.2.0",
-      "dependencies": [
-        "checked_yaml",
-        "json_annotation",
-        "path",
-        "pubspec_parse"
-      ]
+      "name": "collection",
+      "version": "1.19.1",
+      "dependencies": []
     },
     {
       "name": "build",
@@ -386,12 +329,9 @@
       ]
     },
     {
-      "name": "async",
-      "version": "2.13.0",
-      "dependencies": [
-        "collection",
-        "meta"
-      ]
+      "name": "ansicolor",
+      "version": "2.0.3",
+      "dependencies": []
     },
     {
       "name": "analyzer",
@@ -410,6 +350,11 @@
         "watcher",
         "yaml"
       ]
+    },
+    {
+      "name": "collection",
+      "version": "1.19.1",
+      "dependencies": []
     },
     {
       "name": "yaml",
@@ -511,17 +456,6 @@
       "version": "2.3.2",
       "dependencies": [
         "collection"
-      ]
-    },
-    {
-      "name": "glob",
-      "version": "2.1.3",
-      "dependencies": [
-        "async",
-        "collection",
-        "file",
-        "path",
-        "string_scanner"
       ]
     },
     {
@@ -664,20 +598,6 @@
         "stream_channel",
         "string_scanner",
         "term_glyph"
-      ]
-    },
-    {
-      "name": "bloc",
-      "version": "9.1.0",
-      "dependencies": [
-        "meta"
-      ]
-    },
-    {
-      "name": "value_layout_builder",
-      "version": "0.5.0",
-      "dependencies": [
-        "flutter"
       ]
     },
     {
@@ -866,12 +786,18 @@
       ]
     },
     {
-      "name": "checked_yaml",
-      "version": "2.0.4",
+      "name": "string_scanner",
+      "version": "1.4.1",
       "dependencies": [
-        "json_annotation",
-        "source_span",
-        "yaml"
+        "source_span"
+      ]
+    },
+    {
+      "name": "file",
+      "version": "7.0.1",
+      "dependencies": [
+        "meta",
+        "path"
       ]
     },
     {
@@ -882,10 +808,12 @@
       ]
     },
     {
-      "name": "string_scanner",
-      "version": "1.4.1",
+      "name": "checked_yaml",
+      "version": "2.0.4",
       "dependencies": [
-        "source_span"
+        "json_annotation",
+        "source_span",
+        "yaml"
       ]
     },
     {
@@ -903,14 +831,6 @@
         "source_span",
         "string_scanner",
         "typed_data"
-      ]
-    },
-    {
-      "name": "file",
-      "version": "7.0.1",
-      "dependencies": [
-        "meta",
-        "path"
       ]
     },
     {

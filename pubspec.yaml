@@ -35,6 +35,7 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   build_runner: ^2.10.1
   json_serializable: ^6.11.1
+  dart_mappable_builder: ^4.6.1
 
 flutter:
   uses-material-design: true
