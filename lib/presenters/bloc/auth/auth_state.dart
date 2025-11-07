@@ -11,20 +11,23 @@ sealed class AuthState extends Equatable {
 
 final class AuthInitial extends AuthState {}
 
-final class AuthLoadingState extends AuthInitial {}
+final class AuthLoadingState extends AuthState {}
 
-final class AuthSuccessState extends AuthInitial {
+final class AuthSuccessState extends AuthState {
   final String message;
-   AuthSuccessState(this.message);
+   const AuthSuccessState(this.message);
 
   @override
   List<Object?> get props => [message];
 }
 
-final class AuthFailureState extends AuthInitial {
+final class AuthFailureState extends AuthState {
   final String error;
-   AuthFailureState(this.error);
+   const AuthFailureState(this.error);
 
   @override
   List<Object?> get props => [error];
 }
+
+class AuthLoggedOutState extends AuthState {}
+

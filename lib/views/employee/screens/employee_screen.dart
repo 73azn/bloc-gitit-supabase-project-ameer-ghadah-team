@@ -274,7 +274,7 @@ class EmployeeScreen extends StatelessWidget {
                               ),
                             ),
                           );
-                          ;
+                          
                         },
                       ),
                     ],

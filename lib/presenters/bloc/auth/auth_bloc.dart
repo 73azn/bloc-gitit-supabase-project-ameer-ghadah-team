@@ -11,6 +11,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc(this.authService) : super(AuthInitial()) {
     on<AuthSignUpEvent>(_onSignup);
     on<AuthLoginEvent>(_onLogin);
+    on<AuthLogoutEvent>(_onLogout);
   }
 
   Future<void> _onSignup(AuthEvent event, Emitter<AuthState> emit) async {
@@ -38,5 +39,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     } else {
       emit(AuthFailureState('Invalid email or password'));
     }
+  }
+
+  Future<void> _onLogout(
+    AuthLogoutEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    await authService.logout();
+    emit(AuthLoggedOutState());
   }
 }

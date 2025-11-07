@@ -18,7 +18,7 @@ class SigninScreen extends StatelessWidget {
         if (state is AuthSuccessState) {
           print('object');
           Utils.snackBar(context, state.message);
-          context.go('/employee');
+          context.go('/manager');
         } else if (state is AuthFailureState) {
           Utils.snackBar(context, state.error, isError: true);
         }

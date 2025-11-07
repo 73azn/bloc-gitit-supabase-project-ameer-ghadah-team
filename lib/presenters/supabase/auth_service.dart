@@ -45,4 +45,9 @@ class AuthService {
       return false;
     }
   }
+
+    Future<void> logout() async {
+    await supabase.auth.signOut();
+  }
+
 }
