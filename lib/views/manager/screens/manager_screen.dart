@@ -73,7 +73,7 @@ class ManagerScreen extends StatelessWidget {
                   if (tasks.isEmpty) {
                     return const Center(
                       child: Text(
-                        "No tasks yet.\nPress + to add one.",
+                        "No tasks yet.",
                         textAlign: TextAlign.center,
                         style: TextStyle(fontSize: 18, color: Colors.grey),
                       ),
