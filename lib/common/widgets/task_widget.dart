@@ -2,12 +2,13 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:task_management/common/utils.dart';
+import 'package:task_management/common/widgets/priority_widget.dart';
+import 'package:task_management/common/widgets/status_widget.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
 
 class TaskWidget extends StatelessWidget {
   TasksModel task;
   TaskWidget({super.key, required this.task});
-  final List<String> _in_Progress = ['pending', 'in_progress'];
   @override
   Widget build(BuildContext context) {
     String dueDate = Utils.dateFormater(task.dueDate);
@@ -24,11 +25,29 @@ class TaskWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            task.title,
-            style: TextStyle(fontSize: 16, color: Color(0xFF6E6A7C)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: 110),
+                child: Text(
+                  overflow: TextOverflow.ellipsis,
+                  task.title,
+                  style: TextStyle(fontSize: 16, color: Color(0xFF6E6A7C)),
+                ),
+              ),
+
+              PriorityWidget(task: task),
+            ],
           ),
-          Text(task.description, style: TextStyle(fontSize: 18)),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 200),
+            child: Text(
+              overflow: TextOverflow.ellipsis,
+              task.description,
+              style: TextStyle(fontSize: 18),
+            ),
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -48,33 +67,7 @@ class TaskWidget extends StatelessWidget {
                   ],
                 ),
               ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    color: _in_Progress.contains(task.status)
-                        //under progress
-                        ? (task.status == 'pending'
-                              ? const Color.fromARGB(255, 176, 146, 55)
-                              : const Color.fromARGB(255, 26, 78, 168))
-                        //completed or canceled
-                        : (task.status == 'completed'
-                              ? const Color.fromARGB(255, 80, 170, 83)
-                              : const Color.fromARGB(255, 196, 69, 69)),
-                  ),
-                  borderRadius: BorderRadius.all(Radius.circular(8)),
-                  color: _in_Progress.contains(task.status)
-                      //under progress
-                      ? (task.status == 'pending'
-                            ? const Color.fromARGB(255, 236, 203, 104)
-                            : Colors.blueAccent)
-                      //completed or canceled
-                      : (task.status == 'completed'
-                            ? const Color.fromARGB(255, 89, 146, 91)
-                            : const Color.fromARGB(255, 200, 95, 95)),
-                ),
-                child: Text(task.status),
-              ),
+              StatusWidget(task: task),
             ],
           ),
         ],
