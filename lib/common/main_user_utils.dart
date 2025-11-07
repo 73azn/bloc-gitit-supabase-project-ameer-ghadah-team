@@ -50,6 +50,17 @@ abstract class MainUserUtils {
     return ProfileModel.fromJson(supa.first);
   }
 
+  static Future<TasksModel> taskChecked(TasksModel task) async {
+    switch (task.status) {
+      case 'pending':
+        return await acceptTask(task);
+      case 'in_progress':
+        return await doneTask(task);
+    }
+
+    return task;
+  }
+
   static Future<TasksModel> acceptTask(TasksModel task) async {
     task.status = "in_progress";
 
@@ -60,8 +71,8 @@ abstract class MainUserUtils {
     return task;
   }
 
-  static Future<TasksModel> acceptDone(TasksModel task) async {
-    task.status = "in_progress";
+  static Future<TasksModel> doneTask(TasksModel task) async {
+    task.status = "completed";
 
     await Supabase.instance.client
         .from('tasks')

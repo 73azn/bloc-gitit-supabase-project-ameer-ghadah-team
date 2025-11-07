@@ -14,9 +14,11 @@ class AuthService {
       if (user == null) {
         throw Exception('Sign up failed');
       }
+
       await MainUserUtils.init(user);
       return true;
     } catch (e) {
+      print(e);
       return false;
     }
   }
@@ -42,6 +44,7 @@ class AuthService {
       await MainUserUtils.init(user);
       return true;
     } catch (e) {
+      print(e);
       return false;
     }
   }

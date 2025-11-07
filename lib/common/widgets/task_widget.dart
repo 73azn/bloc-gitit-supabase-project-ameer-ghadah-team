@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:task_management/common/utils.dart';
+import 'package:task_management/common/widgets/duedate_widget.dart';
 import 'package:task_management/common/widgets/priority_widget.dart';
 import 'package:task_management/common/widgets/status_widget.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
@@ -11,8 +12,6 @@ class TaskWidget extends StatelessWidget {
   TaskWidget({super.key, required this.task});
   @override
   Widget build(BuildContext context) {
-    String dueDate = Utils.dateFormater(task.dueDate);
-
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       decoration: BoxDecoration(
@@ -51,22 +50,7 @@ class TaskWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Container(
-                child: Row(
-                  spacing: 6,
-                  children: [
-                    Icon(
-                      CupertinoIcons.clock,
-                      size: 16,
-                      color: Color(0xFFAB94FF),
-                    ),
-                    Text(
-                      dueDate,
-                      style: TextStyle(fontSize: 12, color: Color(0xFFAB94FF)),
-                    ),
-                  ],
-                ),
-              ),
+              DueDateWidget(dueDate: task.dueDate),
               StatusWidget(task: task),
             ],
           ),

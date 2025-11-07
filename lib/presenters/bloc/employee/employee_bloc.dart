@@ -32,7 +32,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
   Future<void> _taskAccpted(TasksModel task) async {
     emit(EmployeeState.loading());
     mainUser.tasks[mainUser.tasks.indexOf(task)] =
-        await MainUserUtils.acceptTask(task);
+        await MainUserUtils.taskChecked(task);
 
     ;
     emit(EmployeeState.loaded(mainUser));
