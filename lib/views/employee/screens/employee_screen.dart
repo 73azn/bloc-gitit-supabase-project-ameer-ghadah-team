@@ -194,121 +194,179 @@ class EmployeeScreen extends StatelessWidget {
                       ];
                     },
 
-                body: SafeArea(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 4,
-                        ),
-                        child: Text(
-                          "Important tasks",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      BlocBuilder<EmployeeBloc, EmployeeState>(
-                        builder: (context, state) {
-                          state.whenOrNull(
-                            error: (msg) => Text(msg),
-                            loading: () => CircularProgressIndicator(),
-                          );
-                          List<TasksModel> importantTasks = bloc.mainUser.tasks
-                              .where(
-                                (e) =>
-                                    e.priority == 'urgent' &&
-                                    _showOnly.contains(e.status),
-                              )
-                              .toList();
-                          return SizedBox(
-                            height: 100,
-                            child: importantTasks.isEmpty
-                                ? Text("look at other tasks")
-                                : ListView.separated(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 8,
-                                    ),
-                                    scrollDirection: Axis.horizontal,
-                                    itemBuilder:
-                                        (BuildContext context, int index) {
-                                          return ImportantTaskWidget(
-                                            name: importantTasks[index].title,
-                                            desc: importantTasks[index]
-                                                .description,
-                                          );
-                                        },
-                                    separatorBuilder:
-                                        (BuildContext context, int index) {
-                                          return SizedBox(width: 16);
-                                        },
-                                    itemCount: importantTasks.length,
-                                  ),
-                          );
-                        },
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 4,
-                        ),
-                        child: Text(
-                          "All tasks",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      BlocBuilder<EmployeeBloc, EmployeeState>(
-                        builder: (context, state) {
-                          state.whenOrNull(
-                            error: (msg) {
-                              return Text(msg);
-                            },
-                            loading: () {
-                              return CircularProgressIndicator();
-                            },
-                          );
-                          List<TasksModel> otherTasks = bloc.mainUser.tasks
-                              .where((e) => _showOnly.contains(e.status))
-                              .toList();
-                          return Expanded(
-                            child: RefreshIndicator(
-                              onRefresh: () async {
-                                bloc.add(EmployeeEvent.refresh(bloc.mainUser));
-                              },
-                              child: ListView.separated(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                  vertical: 8,
-                                ),
-                                itemBuilder: (context, index) {
-                                  return GestureDetector(
-                                    onTap: () {
-                                      bloc.add(
-                                        EmployeeEvent.taskAccpted(
-                                          otherTasks[index],
+                body: RefreshIndicator(
+                  onRefresh: () async {
+                    bloc.add(EmployeeEvent.refresh(bloc.mainUser));
+                  },
+                  child: SafeArea(
+                    child: Column(
+                      children: [
+                        BlocBuilder<EmployeeBloc, EmployeeState>(
+                          builder: (context, state) {
+                            state.whenOrNull(
+                              error: (msg) => Text(msg),
+                              loading: () => CircularProgressIndicator(),
+                            );
+                            List<TasksModel> importantTasks = bloc
+                                .mainUser
+                                .tasks
+                                .where(
+                                  (e) =>
+                                      e.priority == 'urgent' &&
+                                      _showOnly.contains(e.status),
+                                )
+                                .toList();
+                            return importantTasks.isEmpty
+                                ? SizedBox()
+                                : Column(
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                          vertical: 4,
                                         ),
-                                      );
-                                    },
-                                    child: TaskWidget(task: otherTasks[index]),
+                                        child: Text(
+                                          "Urgent tasks",
+                                          style: TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        height: 134,
+
+                                        child: ListView.separated(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                            vertical: 8,
+                                          ),
+                                          scrollDirection: Axis.horizontal,
+                                          itemBuilder:
+                                              (
+                                                BuildContext context,
+                                                int index,
+                                              ) {
+                                                return ImportantTaskWidget(
+                                                  task: importantTasks[index],
+                                                );
+                                              },
+                                          separatorBuilder:
+                                              (
+                                                BuildContext context,
+                                                int index,
+                                              ) {
+                                                return SizedBox(width: 16);
+                                              },
+                                          itemCount: importantTasks.length,
+                                        ),
+                                      ),
+                                    ],
                                   );
-                                },
-                                separatorBuilder: (context, index) {
-                                  return SizedBox(height: 16);
-                                },
-                                itemCount: otherTasks.length,
+                          },
+                        ),
+                        Container(
+                          width: double.infinity,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 4,
+                            ),
+                            child: Text(
+                              textAlign: TextAlign.center,
+                              "All tasks",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
-                          );
-                          ;
-                        },
-                      ),
-                    ],
+                          ),
+                        ),
+                        BlocBuilder<EmployeeBloc, EmployeeState>(
+                          builder: (context, state) {
+                            state.whenOrNull(
+                              error: (msg) {
+                                return Text(msg);
+                              },
+                              loading: () {
+                                return CircularProgressIndicator();
+                              },
+                            );
+                            List<TasksModel> otherTasks = bloc.mainUser.tasks
+                                .where(
+                                  (e) =>
+                                      _showOnly.contains(e.status) &&
+                                      e.priority != 'urgent',
+                                )
+                                .toList();
+                            return otherTasks.isEmpty
+                                ? Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                        vertical: 8,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        border: BoxBorder.all(),
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(16),
+                                        ),
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Text("No other tasks yet"),
+                                          IconButton(
+                                            onPressed: () => (bloc.add(
+                                              EmployeeEvent.refresh(
+                                                bloc.mainUser,
+                                              ),
+                                            )),
+                                            icon: Icon(CupertinoIcons.refresh),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  )
+                                : Expanded(
+                                    child: ListView.separated(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                        vertical: 8,
+                                      ),
+                                      itemBuilder: (context, index) {
+                                        return GestureDetector(
+                                          onTap: () {
+                                            final task = otherTasks[index];
+                                            simpleTaskAction(
+                                              () {
+                                                bloc.add(
+                                                  EmployeeEvent.taskAccpted(
+                                                    otherTasks[index],
+                                                  ),
+                                                );
+                                                context.pop();
+                                              },
+                                              context,
+                                              task,
+                                            );
+                                          },
+                                          child: TaskWidget(
+                                            task: otherTasks[index],
+                                          ),
+                                        );
+                                      },
+                                      separatorBuilder: (context, index) {
+                                        return SizedBox(height: 16);
+                                      },
+                                      itemCount: otherTasks.length,
+                                    ),
+                                  );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
