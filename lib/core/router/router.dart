@@ -9,13 +9,14 @@ import 'package:task_management/presenters/supabase/auth_service.dart';
 import 'package:task_management/views/auth/screens/signin_screen.dart';
 import 'package:task_management/views/auth/screens/signup_screen.dart';
 import 'package:task_management/views/employee/screens/employee_screen.dart';
+import 'package:task_management/views/manager/screens/manager_screen.dart';
 
 abstract class AppRouter {
   static final GoRouter config = GoRouter(
     initialLocation: '/auth/login',
     routes: <RouteBase>[
       GoRoute(path: '/employee', builder: (context, state) => EmployeeScreen()),
-      GoRoute(path: '/manager', builder: (context, state) => SigninScreen()),
+      GoRoute(path: '/manager', builder: (context, state) => ManagerScreen()),
 
       ShellRoute(
         builder: (context, state, child) {

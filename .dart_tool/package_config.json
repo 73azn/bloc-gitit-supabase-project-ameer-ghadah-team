@@ -182,12 +182,12 @@
       "languageVersion": "3.4"
     },
     {
-<<<<<<< HEAD
       "name": "cupertino_icons",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/cupertino_icons-1.0.8",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/cupertino_icons-1.0.8",
       "packageUri": "lib/",
       "languageVersion": "3.1"
-=======
+    },
+    {
       "name": "dart_mappable",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/dart_mappable-4.6.1",
       "packageUri": "lib/",
@@ -198,7 +198,6 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/dart_mappable_builder-4.6.1",
       "packageUri": "lib/",
       "languageVersion": "3.7"
->>>>>>> 8db4618bc273b9d7af34215003ab519f1a283383
     },
     {
       "name": "dart_style",
@@ -274,7 +273,7 @@
     },
     {
       "name": "flutter_sticky_header",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/flutter_sticky_header-0.8.0",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/flutter_sticky_header-0.8.0",
       "packageUri": "lib/",
       "languageVersion": "2.17"
     },
@@ -364,7 +363,7 @@
     },
     {
       "name": "hive_ce",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/hive_ce-2.15.1",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/hive_ce-2.15.1",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
@@ -388,13 +387,13 @@
     },
     {
       "name": "hydrated_bloc",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/hydrated_bloc-10.1.1",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/hydrated_bloc-10.1.1",
       "packageUri": "lib/",
       "languageVersion": "2.14"
     },
     {
       "name": "intl",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/intl-0.20.2",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/intl-0.20.2",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     },
@@ -406,7 +405,7 @@
     },
     {
       "name": "isolate_channel",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/isolate_channel-0.2.2+1",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/isolate_channel-0.2.2+1",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -796,7 +795,7 @@
     },
     {
       "name": "synchronized",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/synchronized-3.4.0",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/synchronized-3.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.8"
     },
@@ -886,7 +885,7 @@
     },
     {
       "name": "value_layout_builder",
-      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/value_layout_builder-0.5.0",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/value_layout_builder-0.5.0",
       "packageUri": "lib/",
       "languageVersion": "2.17"
     },

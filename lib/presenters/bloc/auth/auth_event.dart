@@ -33,3 +33,6 @@ class AuthLoginEvent extends AuthEvent {
 
   const AuthLoginEvent(this.email, this.password);
 }
+
+class AuthLogoutEvent extends AuthEvent {}
+
