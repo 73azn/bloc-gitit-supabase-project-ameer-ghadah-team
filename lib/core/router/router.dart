@@ -11,6 +11,7 @@ import 'package:task_management/views/auth/screens/signin_screen.dart';
 import 'package:task_management/views/auth/screens/signup_screen.dart';
 import 'package:task_management/views/employee/screens/employee_screen.dart';
 import 'package:task_management/views/manager/screens/manager_screen.dart';
+import 'package:task_management/views/profile/profile_screen.dart';
 
 abstract class AppRouter {
   static final GoRouter config = GoRouter(
@@ -31,7 +32,10 @@ abstract class AppRouter {
             BlocProvider(create: (context) => EmployeeBloc(), child: child),
       ),
       GoRoute(path: '/manager', builder: (context, state) => ManagerScreen()),
-
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => ProfileScreen(state.extra as ProfileModel),
+      ),
       ShellRoute(
         builder: (context, state, child) {
           final AuthService authService = AuthService();

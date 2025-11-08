@@ -7,71 +7,71 @@ class OverAllTasksWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverToBoxAdapter(
-      child: Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Color(0xFF5F33E1),
-            borderRadius: BorderRadius.all(Radius.circular(28)),
-          ),
-          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    return BlocBuilder<EmployeeBloc, EmployeeState>(
+      builder: (context, state) {
+        List<TasksModel> completed = bloc.mainUser.tasks
+            .where((element) => _finishedOnly.contains(element.status))
+            .toList();
+
+        double percent = bloc.mainUser.tasks.isEmpty
+            ? 1
+            : completed.length / bloc.mainUser.tasks.length;
+        return SliverToBoxAdapter(
+          child: Padding(
+            padding: EdgeInsets.all(16.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Color(0xFF5F33E1),
+                borderRadius: BorderRadius.all(Radius.circular(28)),
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 150, maxHeight: 80),
-                    child: Text(
-                      "Task tracker",
-                      overflow: TextOverflow.clip,
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 22,
-                        color: Color(0xFFEEE9FF),
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 28),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadiusGeometry.all(
-                          Radius.circular(12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: 150,
+                          maxHeight: 80,
+                        ),
+                        child: Text(
+                          "Task tracker",
+                          overflow: TextOverflow.clip,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 22,
+                            color: Color(0xFFEEE9FF),
+                          ),
                         ),
                       ),
-                      elevation: 0,
-                      overlayColor: Colors.transparent,
-                    ),
-                    onPressed: () {
-                      context.push('/employee/cal');
-                    },
-                    child: Text(
-                      "View Calander",
-                      style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
+                      SizedBox(height: 28),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.all(
+                              Radius.circular(12),
+                            ),
+                          ),
+                          elevation: 0,
+                          overlayColor: Colors.transparent,
+                        ),
+                        onPressed: () {
+                          context.push('/employee/cal');
+                        },
+                        child: Text(
+                          "View Calander",
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
-              ),
 
-              BlocBuilder<EmployeeBloc, EmployeeState>(
-                builder: (context, state) {
-                  List<TasksModel> completed = bloc.mainUser.tasks
-                      .where(
-                        (element) => _finishedOnly.contains(element.status),
-                      )
-                      .toList();
-//
-                  double percent = bloc.mainUser.tasks.isEmpty
-                      ? 1
-                      : completed.length / bloc.mainUser.tasks.length;
-
-                  return TweenAnimationBuilder<double>(
+                  TweenAnimationBuilder<double>(
                     tween: Tween<double>(begin: 0.0, end: percent),
                     duration: const Duration(
                       milliseconds: 2000,
@@ -96,13 +96,13 @@ class OverAllTasksWidget extends StatelessWidget {
                         ),
                       );
                     },
-                  );
-                },
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/common/extentions/string_extention.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
 
 class StatusWidget extends StatelessWidget {
@@ -35,7 +36,7 @@ class StatusWidget extends StatelessWidget {
                   ? const Color.fromARGB(255, 89, 146, 91)
                   : const Color.fromARGB(255, 200, 95, 95)),
       ),
-      child: Text(task.status),
+      child: Text(task.status.elegent()),
     );
   }
 }

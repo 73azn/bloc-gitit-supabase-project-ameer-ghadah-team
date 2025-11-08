@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
+import 'package:task_management/common/widgets/loading.dart';
 import 'package:task_management/presenters/supabase/auth_service.dart';
 
 part 'auth_event.dart';
@@ -14,12 +15,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AuthLogoutEvent>(_onLogout);
   }
 
-  Future<void> _onSignup(AuthEvent event, Emitter<AuthState> emit) async {
+  Future<void> _onSignup(AuthSignUpEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoadingState());
     final success = await authService.signup(
       email: event.email,
       password: event.password,
-      fullName: '',
+      fullName: event.fullName,
     );
     if (success) {
       emit(AuthSuccessState('Sign up successful!'));
@@ -41,10 +42,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     }
   }
 
-  Future<void> _onLogout(
-    AuthLogoutEvent event,
-    Emitter<AuthState> emit,
-  ) async {
+  Future<void> _onLogout(AuthLogoutEvent event, Emitter<AuthState> emit) async {
     await authService.logout();
     emit(AuthLoggedOutState());
   }

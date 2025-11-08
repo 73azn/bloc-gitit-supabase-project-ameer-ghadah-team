@@ -12,31 +12,27 @@ part 'employee_bloc.freezed.dart';
 
 class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
   MainUser mainUser = GetIt.I.get<MainUser>();
-  EmployeeBloc() : super(EmployeeState.loading()) {
+  EmployeeBloc() : super(EmployeeState.loaded(GetIt.I.get<MainUser>())) {
     on<EmployeeEvent>((event, emit) async {
-      await event.when(
-        refresh: _refreshed,
-        taskAccpted: _taskAccpted,
-        taskDone: _taskDone,
-      );
+      await event.when(refresh: _refreshed, taskEdit: _taskAccpted);
     });
   }
 
   Future<void> _refreshed(MainUser mainUser) async {
     emit(EmployeeState.loading());
-
     await MainUserUtils.getAssignedTasks(mainUser.profile).whenComplete(() {});
-    emit(EmployeeState.loaded(GetIt.I.get<MainUser>()));
-  }
 
-  Future<void> _taskAccpted(TasksModel task) async {
-    emit(EmployeeState.loading());
-    mainUser.tasks[mainUser.tasks.indexOf(task)] =
-        await MainUserUtils.taskChecked(task);
-
-    ;
     emit(EmployeeState.loaded(mainUser));
   }
 
-  Future<void> _taskDone(TasksModel task) async {}
+  Future<void> _taskAccpted(TasksModel task) async {
+    mainUser.tasks[mainUser.tasks.indexOf(task)] =
+        await MainUserUtils.taskChecked(task);
+
+    task.status == 'pending'
+        ? emit(EmployeeState.acceptedTask(task))
+        : emit(EmployeeState.finishedTask(task));
+
+    emit(EmployeeState.loaded(mainUser));
+  }
 }

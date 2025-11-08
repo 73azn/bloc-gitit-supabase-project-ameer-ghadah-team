@@ -55,13 +55,12 @@ extension EmployeeEventPatterns on EmployeeEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Refresh value)?  refresh,TResult Function( _TaskAccpted value)?  taskAccpted,TResult Function( _TaskDone value)?  taskDone,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _Refresh value)?  refresh,TResult Function( _TaskAccpted value)?  taskEdit,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _Refresh() when refresh != null:
-return refresh(_that);case _TaskAccpted() when taskAccpted != null:
-return taskAccpted(_that);case _TaskDone() when taskDone != null:
-return taskDone(_that);case _:
+return refresh(_that);case _TaskAccpted() when taskEdit != null:
+return taskEdit(_that);case _:
   return orElse();
 
 }
@@ -79,13 +78,12 @@ return taskDone(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Refresh value)  refresh,required TResult Function( _TaskAccpted value)  taskAccpted,required TResult Function( _TaskDone value)  taskDone,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _Refresh value)  refresh,required TResult Function( _TaskAccpted value)  taskEdit,}){
 final _that = this;
 switch (_that) {
 case _Refresh():
 return refresh(_that);case _TaskAccpted():
-return taskAccpted(_that);case _TaskDone():
-return taskDone(_that);case _:
+return taskEdit(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -102,13 +100,12 @@ return taskDone(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Refresh value)?  refresh,TResult? Function( _TaskAccpted value)?  taskAccpted,TResult? Function( _TaskDone value)?  taskDone,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _Refresh value)?  refresh,TResult? Function( _TaskAccpted value)?  taskEdit,}){
 final _that = this;
 switch (_that) {
 case _Refresh() when refresh != null:
-return refresh(_that);case _TaskAccpted() when taskAccpted != null:
-return taskAccpted(_that);case _TaskDone() when taskDone != null:
-return taskDone(_that);case _:
+return refresh(_that);case _TaskAccpted() when taskEdit != null:
+return taskEdit(_that);case _:
   return null;
 
 }
@@ -125,12 +122,11 @@ return taskDone(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( MainUser mainUser)?  refresh,TResult Function( TasksModel task)?  taskAccpted,TResult Function( TasksModel task)?  taskDone,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( MainUser mainUser)?  refresh,TResult Function( TasksModel task)?  taskEdit,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Refresh() when refresh != null:
-return refresh(_that.mainUser);case _TaskAccpted() when taskAccpted != null:
-return taskAccpted(_that.task);case _TaskDone() when taskDone != null:
-return taskDone(_that.task);case _:
+return refresh(_that.mainUser);case _TaskAccpted() when taskEdit != null:
+return taskEdit(_that.task);case _:
   return orElse();
 
 }
@@ -148,12 +144,11 @@ return taskDone(_that.task);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( MainUser mainUser)  refresh,required TResult Function( TasksModel task)  taskAccpted,required TResult Function( TasksModel task)  taskDone,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( MainUser mainUser)  refresh,required TResult Function( TasksModel task)  taskEdit,}) {final _that = this;
 switch (_that) {
 case _Refresh():
 return refresh(_that.mainUser);case _TaskAccpted():
-return taskAccpted(_that.task);case _TaskDone():
-return taskDone(_that.task);case _:
+return taskEdit(_that.task);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -170,12 +165,11 @@ return taskDone(_that.task);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( MainUser mainUser)?  refresh,TResult? Function( TasksModel task)?  taskAccpted,TResult? Function( TasksModel task)?  taskDone,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( MainUser mainUser)?  refresh,TResult? Function( TasksModel task)?  taskEdit,}) {final _that = this;
 switch (_that) {
 case _Refresh() when refresh != null:
-return refresh(_that.mainUser);case _TaskAccpted() when taskAccpted != null:
-return taskAccpted(_that.task);case _TaskDone() when taskDone != null:
-return taskDone(_that.task);case _:
+return refresh(_that.mainUser);case _TaskAccpted() when taskEdit != null:
+return taskEdit(_that.task);case _:
   return null;
 
 }
@@ -286,7 +280,7 @@ int get hashCode => Object.hash(runtimeType,task);
 
 @override
 String toString() {
-  return 'EmployeeEvent.taskAccpted(task: $task)';
+  return 'EmployeeEvent.taskEdit(task: $task)';
 }
 
 
@@ -316,81 +310,6 @@ class __$TaskAccptedCopyWithImpl<$Res>
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? task = null,}) {
   return _then(_TaskAccpted(
-null == task ? _self.task : task // ignore: cast_nullable_to_non_nullable
-as TasksModel,
-  ));
-}
-
-/// Create a copy of EmployeeEvent
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$TasksModelCopyWith<$Res> get task {
-  
-  return $TasksModelCopyWith<$Res>(_self.task, (value) {
-    return _then(_self.copyWith(task: value));
-  });
-}
-}
-
-/// @nodoc
-
-
-class _TaskDone implements EmployeeEvent {
-  const _TaskDone(this.task);
-  
-
- final  TasksModel task;
-
-/// Create a copy of EmployeeEvent
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-_$TaskDoneCopyWith<_TaskDone> get copyWith => __$TaskDoneCopyWithImpl<_TaskDone>(this, _$identity);
-
-
-
-@override
-bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TaskDone&&(identical(other.task, task) || other.task == task));
-}
-
-
-@override
-int get hashCode => Object.hash(runtimeType,task);
-
-@override
-String toString() {
-  return 'EmployeeEvent.taskDone(task: $task)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class _$TaskDoneCopyWith<$Res> implements $EmployeeEventCopyWith<$Res> {
-  factory _$TaskDoneCopyWith(_TaskDone value, $Res Function(_TaskDone) _then) = __$TaskDoneCopyWithImpl;
-@useResult
-$Res call({
- TasksModel task
-});
-
-
-$TasksModelCopyWith<$Res> get task;
-
-}
-/// @nodoc
-class __$TaskDoneCopyWithImpl<$Res>
-    implements _$TaskDoneCopyWith<$Res> {
-  __$TaskDoneCopyWithImpl(this._self, this._then);
-
-  final _TaskDone _self;
-  final $Res Function(_TaskDone) _then;
-
-/// Create a copy of EmployeeEvent
-/// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? task = null,}) {
-  return _then(_TaskDone(
 null == task ? _self.task : task // ignore: cast_nullable_to_non_nullable
 as TasksModel,
   ));

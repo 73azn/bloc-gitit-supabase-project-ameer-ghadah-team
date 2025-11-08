@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:task_management/common/utils.dart';
+import 'package:task_management/common/extentions/string_extention.dart';
 import 'package:task_management/common/widgets/duedate_widget.dart';
 import 'package:task_management/common/widgets/status_widget.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
@@ -30,7 +30,7 @@ class ImportantTaskWidget extends StatelessWidget {
                   constraints: BoxConstraints(maxWidth: 150),
                   child: Text(
                     overflow: TextOverflow.ellipsis,
-                    task.title,
+                    task.title.elegent(),
                     style: TextStyle(color: Color(0xFF6E6A7C)),
                   ),
                 ),

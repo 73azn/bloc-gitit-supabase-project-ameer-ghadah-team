@@ -1,10 +1,17 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:task_management/common/utils.dart';
+import 'package:task_management/common/widgets/loading.dart';
 import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
 
 abstract class MainUserUtils {
+  static final supabase = Supabase.instance.client;
   static Future<void> init(User user) async {
     try {
       ProfileModel profile = await getProfile(user);
@@ -24,7 +31,7 @@ abstract class MainUserUtils {
   }
 
   static Future<void> getAssignedTasks(ProfileModel profile) async {
-    final supa = await Supabase.instance.client
+    final supa = await supabase
         .from("tasks")
         .select()
         .eq('assigned_to', profile.id);
@@ -35,7 +42,7 @@ abstract class MainUserUtils {
   }
 
   static Future<void> getAllTasks() async {
-    final supa = await Supabase.instance.client.from("tasks").select();
+    final supa = await supabase.from("tasks").select();
 
     GetIt.I.get<MainUser>().tasks = supa
         .map((e) => TasksModel.fromJson(e))
@@ -43,10 +50,7 @@ abstract class MainUserUtils {
   }
 
   static Future<ProfileModel> getProfile(User user) async {
-    final supa = await Supabase.instance.client
-        .from("profiles")
-        .select()
-        .eq('id', user.id);
+    final supa = await supabase.from("profiles").select().eq('id', user.id);
     return ProfileModel.fromJson(supa.first);
   }
 
@@ -64,20 +68,57 @@ abstract class MainUserUtils {
   static Future<TasksModel> acceptTask(TasksModel task) async {
     task.status = "in_progress";
 
-    await Supabase.instance.client
-        .from('tasks')
-        .update(task.toJson())
-        .eq('id', task.id);
+    await supabase.from('tasks').update(task.toJson()).eq('id', task.id);
     return task;
   }
 
   static Future<TasksModel> doneTask(TasksModel task) async {
     task.status = "completed";
 
-    await Supabase.instance.client
-        .from('tasks')
-        .update(task.toJson())
-        .eq('id', task.id);
+    await supabase.from('tasks').update(task.toJson()).eq('id', task.id);
     return task;
+  }
+
+  static Future<String?> uploadAvatar(BuildContext context) async {
+    final picker = ImagePicker();
+
+    final XFile? imageFile = await picker.pickImage(
+      source: ImageSource.gallery,
+    );
+
+    if (imageFile == null) {
+      return null;
+    }
+
+    try {
+      Loading().show(context: context);
+      final userId = supabase.auth.currentUser!.id;
+      final String filePath = '$userId/avatar.png';
+
+      await supabase.storage
+          .from('avatars')
+          .upload(
+            filePath,
+            File(imageFile.path),
+            fileOptions: const FileOptions(cacheControl: '3600', upsert: true),
+          );
+
+      final String publicUrl = supabase.storage
+          .from('avatars')
+          .getPublicUrl(filePath);
+      GetIt.I.get<MainUser>().profile.avatarUrl = publicUrl;
+      await supabase
+          .from('profiles')
+          .update(GetIt.I.get<MainUser>().profile.toJson())
+          .eq('id', GetIt.I.get<MainUser>().profile.id);
+      Loading().hide(context: context);
+      Utils.snackBar(context, "Image uploaded ✅");
+      return publicUrl;
+    } catch (e) {
+      Loading().hide(context: context);
+      Utils.snackBar(context, "Error uploading image: $e");
+
+      return null;
+    }
   }
 }

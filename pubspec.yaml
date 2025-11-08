@@ -27,6 +27,8 @@ dependencies:
   flutter_sticky_header: ^0.8.0
   hydrated_bloc: ^10.1.1
   syncfusion_flutter_calendar: ^31.2.5
+  shimmer_animation: ^2.2.2
+  image_picker: ^1.2.0
 
   
 dev_dependencies:

@@ -1,7 +1,7 @@
 part of 'auth_bloc.dart';
 
 @immutable
-sealed class AuthEvent extends Equatable{
+sealed class AuthEvent extends Equatable {
   const AuthEvent();
 
   @override
@@ -19,8 +19,9 @@ class AuthSignUpEvent extends AuthEvent {
   final String email;
   @override
   final String password;
+  final String fullName;
 
-  const AuthSignUpEvent(this.email, this.password);
+  const AuthSignUpEvent(this.email, this.password, this.fullName);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -35,4 +36,3 @@ class AuthLoginEvent extends AuthEvent {
 }
 
 class AuthLogoutEvent extends AuthEvent {}
-

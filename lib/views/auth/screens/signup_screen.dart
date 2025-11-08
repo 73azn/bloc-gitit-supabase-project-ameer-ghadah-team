@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:task_management/common/extentions/string_extention.dart';
+import 'package:task_management/common/widgets/loading.dart';
 import 'package:task_management/presenters/bloc/auth/auth_bloc.dart';
 
 class SignupScreen extends StatelessWidget {
@@ -9,6 +11,7 @@ class SignupScreen extends StatelessWidget {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _fullName = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +77,40 @@ class SignupScreen extends StatelessWidget {
                       ),
                       SizedBox(height: 16),
 
+                      // Full Name
+                      TextFormField(
+                        controller: _fullName,
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Colors.black,
+                        ),
+                        decoration: InputDecoration(
+                          filled: true,
+                          fillColor: Color.fromARGB(255, 245, 244, 244),
+                          labelText: 'Full Name',
+                          labelStyle: TextStyle(
+                            color: Color(0xFF324646),
+                            fontFamily: 'Roboto',
+                          ),
+                          prefixIcon: Icon(
+                            Icons.person,
+                            color: Color(0xFF324646),
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(14),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your Fullname';
+                          }
+
+                          return null;
+                        },
+                      ),
+                      SizedBox(height: 16),
+
                       // Password
                       TextFormField(
                         controller: _passwordController,
@@ -127,10 +164,12 @@ class SignupScreen extends StatelessWidget {
                                   ? null
                                   : () {
                                       if (_formKey.currentState!.validate()) {
+                                        Loading().show(context: context);
                                         context.read<AuthBloc>().add(
                                           AuthSignUpEvent(
                                             _emailController.text.trim(),
                                             _passwordController.text.trim(),
+                                            _fullName.text.trim().elegent(),
                                           ),
                                         );
                                       }

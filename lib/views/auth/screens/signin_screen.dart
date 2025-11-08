@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/common/utils.dart';
+import 'package:task_management/common/widgets/loading.dart';
+import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/presenters/bloc/auth/auth_bloc.dart';
 
 class SigninScreen extends StatelessWidget {
@@ -16,9 +19,13 @@ class SigninScreen extends StatelessWidget {
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         if (state is AuthSuccessState) {
-          print('object');
+          Loading().hide(context: context);
           Utils.snackBar(context, state.message);
-          context.go('/manager');
+          context.go(
+            GetIt.I.get<MainUser>().profile.role == 'manager'
+                ? "/manager"
+                : '/employee',
+          );
         } else if (state is AuthFailureState) {
           Utils.snackBar(context, state.error, isError: true);
         }
@@ -155,6 +162,7 @@ class SigninScreen extends StatelessWidget {
                             ),
                             onPressed: () {
                               if (_formKey.currentState!.validate()) {
+                                Loading().show(context: context);
                                 context.read<AuthBloc>().add(
                                   AuthLoginEvent(
                                     _emailController.text.trim(),

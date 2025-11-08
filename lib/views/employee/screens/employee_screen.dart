@@ -5,6 +5,9 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:syncfusion_flutter_calendar/calendar.dart';
+import 'package:task_management/common/extentions/string_extention.dart';
+import 'package:task_management/common/shimmers/shimmers.dart';
+import 'package:task_management/common/utils.dart';
 import 'package:task_management/common/widgets/task_widget.dart';
 import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
@@ -33,7 +36,27 @@ class EmployeeScreen extends StatelessWidget {
         return Scaffold(
           appBar: EmployeeAppBar(bloc: bloc),
           body: BlocListener<EmployeeBloc, EmployeeState>(
-            listener: (context, state) {},
+            listener: (context, state) {
+              state.when(
+                loading: () {},
+                loaded: (mainUser) {},
+                error: (String msg) {
+                  Utils.snackBar(context, msg, isError: true);
+                },
+                acceptedTask: (TasksModel task) {
+                  Utils.snackBar(
+                    context,
+                    "task ${task.title.short()} accpted!!",
+                  );
+                },
+                finishedTask: (TasksModel task) {
+                  Utils.snackBar(
+                    context,
+                    "task ${task.title.short()} finished ✅",
+                  );
+                },
+              );
+            },
             child: NestedScrollView(
               headerSliverBuilder:
                   (BuildContext context, bool innerBoxIsScrolled) {
@@ -48,23 +71,7 @@ class EmployeeScreen extends StatelessWidget {
                   child: Column(
                     children: [
                       UrgentTasksWidget(bloc: bloc),
-                      SizedBox(
-                        width: double.infinity,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 4,
-                          ),
-                          child: Text(
-                            textAlign: TextAlign.center,
-                            "All tasks",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
+
                       TasksWidget(bloc: bloc),
                     ],
                   ),
