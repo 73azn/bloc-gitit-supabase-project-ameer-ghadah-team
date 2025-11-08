@@ -43,4 +43,8 @@ class ChangeTaskStatusEvent extends ManagerEvent {
 }
 
 
+class LoadEmployeesEvent extends ManagerEvent {}
+
+
+
 
