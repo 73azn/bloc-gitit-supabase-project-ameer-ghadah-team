@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/presenters/bloc/auth/auth_bloc.dart';
@@ -46,7 +43,7 @@ abstract class AppRouter {
         routes: [
           GoRoute(
             path: '/manager',
-            builder: (context, state) => const ManagerScreen(),
+            builder: (context, state) => ManagerScreen(),
           ),
           GoRoute(
             path: '/manager/alltasks',

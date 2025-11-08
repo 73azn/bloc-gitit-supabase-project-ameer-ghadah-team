@@ -14,9 +14,9 @@ class EmployeeAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      backgroundColor: const Color(0xFFD6A99D),
       shadowColor: Colors.black,
       elevation: 4,
-      scrolledUnderElevation: 4,
       title: Row(
         spacing: 16,
         children: [

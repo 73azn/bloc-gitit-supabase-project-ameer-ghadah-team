@@ -16,7 +16,14 @@ class ImportantTaskWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       height: 120,
       decoration: BoxDecoration(
-        color: Color(0xFFD6DAC8),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 8,
+            spreadRadius: 0.2,
+            color: const Color.fromARGB(82, 0, 0, 0),
+          ),
+        ],
+        color: Color(0xFFF3E2D4),
         borderRadius: BorderRadius.all(Radius.circular(18)),
       ),
       child: Column(
@@ -24,14 +31,14 @@ class ImportantTaskWidget extends StatelessWidget {
         children: [
           Flexible(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 ConstrainedBox(
                   constraints: BoxConstraints(maxWidth: 150),
                   child: Text(
                     overflow: TextOverflow.ellipsis,
                     task.title.elegent(),
-                    style: TextStyle(color: Color(0xFF6E6A7C)),
+                    style: TextStyle(color: Color(0xFF6E6A7C), fontSize: 16),
                   ),
                 ),
                 Row(
@@ -49,10 +56,10 @@ class ImportantTaskWidget extends StatelessWidget {
                       ),
                     ),
                     CircleAvatar(
-                      backgroundColor: Color(0xfffffffff),
+                      backgroundColor: Color(0xFFFFFFFF),
                       child: Icon(
                         Icons.label_important,
-                        color: Color(0xFF0087FF),
+                        color: Color(0xFF98A1BC),
                       ),
                     ),
                   ],

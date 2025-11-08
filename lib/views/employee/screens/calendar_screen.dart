@@ -8,7 +8,8 @@ class CalendarScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final bloc = context.read<EmployeeBloc>();
     return Scaffold(
-      appBar: AppBar(),
+      backgroundColor: const Color(0xFFF0F0F0),
+      appBar: AppBar(backgroundColor: const Color(0xFFD6A99D)),
       body: Container(
         child: BlocBuilder<EmployeeBloc, EmployeeState>(
           builder: (context, state) {
@@ -27,8 +28,7 @@ class CalendarScreen extends StatelessWidget {
                   );
                 }
               },
-              appointmentTextStyle: TextStyle(color: Colors.black),
-              view: CalendarView.timelineMonth,
+              view: CalendarView.week,
               showWeekNumber: true,
               monthViewSettings: MonthViewSettings(
                 showAgenda: false,
@@ -74,13 +74,13 @@ class TaskDataSource extends CalendarDataSource {
     TasksModel task = appointments![index];
     switch (task.priority) {
       case 'urgent':
-        return Color(0xffffa716);
+        return Color(0xFFA72703);
       case 'high':
-        return Color(0xfffff631);
+        return Color(0xFFE9A319);
       case 'medium':
-        return Color(0xff63ff2c);
+        return Color(0xFF1B56FD);
       default:
-        return Color(0xffc6ff97);
+        return Color(0xFF31694E);
     }
   }
 }

@@ -3,7 +3,6 @@ part of 'manager_bloc.dart';
 class ManagerState extends Equatable {
   const ManagerState();
   @override
-  // TODO: implement props
   List<Object?> get props => [];
 }
 
@@ -16,7 +15,6 @@ class TaskLoadedState extends ManagerState {
   const TaskLoadedState(this.tasks);
 
   @override
-  // TODO: implement props
   List<Object?> get props => [tasks];
 }
 
@@ -25,6 +23,5 @@ class TaskErrorState extends ManagerState {
   const TaskErrorState(this.msg);
 
   @override
-  // TODO: implement props
   List<Object?> get props => [msg];
 }

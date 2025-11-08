@@ -29,7 +29,7 @@ class EmployeeBloc extends Bloc<EmployeeEvent, EmployeeState> {
     mainUser.tasks[mainUser.tasks.indexOf(task)] =
         await MainUserUtils.taskChecked(task);
 
-    task.status == 'pending'
+    task.status == 'in_progress'
         ? emit(EmployeeState.acceptedTask(task))
         : emit(EmployeeState.finishedTask(task));
 

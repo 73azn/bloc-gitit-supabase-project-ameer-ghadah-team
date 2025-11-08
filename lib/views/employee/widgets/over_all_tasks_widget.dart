@@ -21,7 +21,7 @@ class OverAllTasksWidget extends StatelessWidget {
             padding: EdgeInsets.all(16.0),
             child: Container(
               decoration: BoxDecoration(
-                color: Color(0xFF5F33E1),
+                color: const Color(0xFFD6A99D),
                 borderRadius: BorderRadius.all(Radius.circular(28)),
               ),
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 24),
@@ -63,6 +63,7 @@ class OverAllTasksWidget extends StatelessWidget {
                         child: Text(
                           "View Calander",
                           style: TextStyle(
+                            color: Colors.black,
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
                           ),

@@ -890,6 +890,12 @@
       "languageVersion": "3.4"
     },
     {
+      "name": "uuid",
+      "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/uuid-4.5.2",
+      "packageUri": "lib/",
+      "languageVersion": "3.0"
+    },
+    {
       "name": "value_layout_builder",
       "rootUri": "file:///Users/amer/.pub-cache/hosted/pub.dev/value_layout_builder-0.5.0",
       "packageUri": "lib/",

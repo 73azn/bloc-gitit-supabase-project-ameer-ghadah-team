@@ -11,6 +11,7 @@ Future<dynamic> simpleTaskAction(
     context: context,
     builder: (builder) {
       return Dialog(
+        backgroundColor: Color(0xFFF0F0F0),
         child: SafeArea(
           child: SizedBox(
             width: 400,
@@ -51,9 +52,23 @@ Future<dynamic> simpleTaskAction(
                     children: [
                       DueDateWidget(dueDate: task.dueDate),
                       ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadiusGeometry.all(
+                              Radius.circular(12),
+                            ),
+                          ),
+                          elevation: 1,
+                          overlayColor: Colors.transparent,
+                        ),
                         onPressed: function,
                         child: Text(
                           task.status == 'pending' ? 'accept' : 'done',
+                          style: TextStyle(
+                            color: Colors.black,
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     ],

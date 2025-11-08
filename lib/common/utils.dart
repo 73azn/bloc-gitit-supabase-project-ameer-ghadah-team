@@ -15,6 +15,7 @@ abstract class Utils {
         content: Text(
           msg,
           style: TextStyle(color: Colors.white, fontFamily: 'Roboto'),
+          textAlign: TextAlign.center,
         ),
       ),
     );

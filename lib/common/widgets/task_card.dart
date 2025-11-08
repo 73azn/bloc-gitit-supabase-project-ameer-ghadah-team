@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/common/extentions/string_extention.dart';
 import 'package:task_management/common/widgets/duedate_widget.dart';
 import 'package:task_management/common/widgets/priority_widget.dart';
 import 'package:task_management/common/widgets/status_widget.dart';
@@ -25,7 +26,7 @@ class TaskCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    task.title,
+                    task.title.elegent(),
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,

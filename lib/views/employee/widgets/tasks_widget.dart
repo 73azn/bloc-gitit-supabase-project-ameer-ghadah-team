@@ -34,21 +34,19 @@ class TasksWidget extends StatelessWidget {
                         vertical: 8,
                       ),
                       itemBuilder: (context, index) {
+                        final task = otherTasks[index];
                         return GestureDetector(
                           onTap: () {
-                            final task = otherTasks[index];
                             simpleTaskAction(
                               () {
-                                bloc.add(
-                                  EmployeeEvent.taskEdit(otherTasks[index]),
-                                );
+                                bloc.add(EmployeeEvent.taskEdit(task));
                                 context.pop();
                               },
                               context,
                               task,
                             );
                           },
-                          child: TaskWidget(task: otherTasks[index]),
+                          child: TaskCard(task: task),
                         );
                       },
                       separatorBuilder: (context, index) {
@@ -76,7 +74,7 @@ class TasksWidget extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(msg),
+            Text(msg.elegent()),
             IconButton(
               onPressed: () => (bloc.add(EmployeeEvent.refresh(bloc.mainUser))),
               icon: Icon(CupertinoIcons.refresh),

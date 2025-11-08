@@ -2,8 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:task_management/core/init_root/init_root.dart';
 import 'package:task_management/core/router/router.dart';
-import 'package:task_management/views/employee/screens/employee_screen.dart';
-import 'package:task_management/views/manager/screens/manager_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

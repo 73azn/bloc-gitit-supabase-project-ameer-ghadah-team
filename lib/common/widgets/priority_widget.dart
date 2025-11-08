@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/common/extentions/string_extention.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
 
 class PriorityWidget extends StatelessWidget {
@@ -13,29 +14,23 @@ class PriorityWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: _lowMed.contains(task.priority)
-              //under progress
-              ? (task.status == 'low'
-                    ? const Color.fromARGB(255, 80, 158, 207)
-                    : const Color.fromARGB(255, 152, 203, 93))
-              //completed or canceled
-              : (task.status == 'high'
-                    ? const Color.fromARGB(255, 181, 183, 72)
-                    : const Color.fromARGB(255, 225, 73, 73)),
-        ),
+        border: Border.all(color: Colors.black),
         borderRadius: BorderRadius.all(Radius.circular(8)),
-        color: _lowMed  .contains(task.priority)
+        color: _lowMed.contains(task.priority)
             //under progress
             ? (task.priority == 'low'
-                  ? const Color.fromARGB(255, 236, 203, 104)
-                  : Colors.blueAccent)
+                  ? const Color(0xFF31694E)
+                  : const Color(0xFF1B56FD))
             //completed or canceled
             : (task.priority == 'high'
-                  ? const Color.fromARGB(255, 89, 146, 91)
-                  : const Color.fromARGB(255, 200, 95, 95)),
+                  // ? const Color.fromARGB(255, 231, 166, 52)
+                  ? const Color(0xFFE9A319)
+                  : const Color(0xFFA72703)),
       ),
-      child: Text(task.priority),
+      child: Text(
+        task.priority.elegent(),
+        style: TextStyle(color: Colors.white),
+      ),
     );
   }
 }

@@ -7,7 +7,7 @@ class ManagerEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class LoadTasksEvent extends ManagerEvent{}
+class LoadTasksEvent extends ManagerEvent {}
 
 class AddTaskEvent extends ManagerEvent {
   final TasksModel task;
@@ -21,7 +21,7 @@ class DeleteTaskEvent extends ManagerEvent {
   final String id;
   const DeleteTaskEvent(this.id);
 
-    @override
+  @override
   List<Object?> get props => [id];
 }
 
@@ -29,7 +29,7 @@ class UpdateTaskEvent extends ManagerEvent {
   final TasksModel updateTask;
   const UpdateTaskEvent(this.updateTask);
 
-    @override
+  @override
   List<Object?> get props => [updateTask];
 }
 
@@ -38,13 +38,12 @@ class ChangeTaskStatusEvent extends ManagerEvent {
   final String newStatus;
   const ChangeTaskStatusEvent(this.id, this.newStatus);
 
-    @override
+  @override
   List<Object?> get props => [id, newStatus];
 }
 
-
 class LoadEmployeesEvent extends ManagerEvent {}
 
+class LoadingEmployeesEvent extends ManagerEvent {}
 
-
-
+class LoadingManagerEvent extends ManagerEvent {}

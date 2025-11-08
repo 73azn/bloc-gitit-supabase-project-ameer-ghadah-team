@@ -10,11 +10,12 @@ class DueDateWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String date = Utils.dateFormater(dueDate);
+    const Color color = Color.fromARGB(255, 215, 91, 149);
     return Row(
       spacing: 6,
       children: [
-        Icon(CupertinoIcons.clock, size: 16, color: Color(0xFFAB94FF)),
-        Text(date, style: TextStyle(fontSize: 12, color: Color(0xFFAB94FF))),
+        Icon(CupertinoIcons.clock, size: 18, color: color),
+        Text(date, style: TextStyle(fontSize: 14, color: color)),
       ],
     );
   }
