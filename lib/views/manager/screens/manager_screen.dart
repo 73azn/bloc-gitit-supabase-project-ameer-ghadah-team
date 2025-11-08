@@ -102,7 +102,6 @@ class ManagerScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 12),
 
-                        // Completion rectangle
                         Container(
                           width: double.infinity,
                           padding: const EdgeInsets.all(16),
