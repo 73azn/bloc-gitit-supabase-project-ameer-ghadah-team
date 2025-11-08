@@ -1,7 +1,7 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:task_management/common/utils.dart';
@@ -12,6 +12,15 @@ import 'package:task_management/core/models/tasks/tasks_model.dart';
 
 abstract class MainUserUtils {
   static final supabase = Supabase.instance.client;
+
+  static Future<void> signOut(BuildContext context) async {
+    Loading().show(context: context);
+    await supabase.auth.signOut();
+    context.go('/auth/login');
+    GetIt.I.unregister<MainUser>();
+    Loading().hide(context: context);
+  }
+
   static Future<void> init(User user) async {
     try {
       ProfileModel profile = await getProfile(user);

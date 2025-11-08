@@ -98,7 +98,9 @@ class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
       shadowColor: Colors.black,
       actions: [
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            MainUserUtils.signOut(context);
+          },
           icon: Icon(Icons.logout),
           color: Colors.red,
         ),
