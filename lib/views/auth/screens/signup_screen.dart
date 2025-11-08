@@ -16,7 +16,7 @@ class SignupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 232, 231, 231),
+      backgroundColor: const Color(0xFFF0F0F0),
       body: Center(
         child: SingleChildScrollView(
           child: SizedBox(
@@ -155,37 +155,31 @@ class SignupScreen extends StatelessWidget {
                           builder: (context, state) {
                             return ElevatedButton(
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: Color(0xFF324646),
+                                backgroundColor: const Color(0xFFD6A99D),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(14),
                                 ),
                               ),
-                              onPressed: state is AuthLoadingState
-                                  ? null
-                                  : () {
-                                      if (_formKey.currentState!.validate()) {
-                                        Loading().show(context: context);
-                                        context.read<AuthBloc>().add(
-                                          AuthSignUpEvent(
-                                            _emailController.text.trim(),
-                                            _passwordController.text.trim(),
-                                            _fullName.text.trim().elegent(),
-                                          ),
-                                        );
-                                      }
-                                    },
-                              child: state is AuthLoadingState
-                                  ? CircularProgressIndicator(
-                                      color: Colors.white,
-                                    )
-                                  : Text(
-                                      'Sign Up',
-                                      style: TextStyle(
-                                        fontSize: 18,
-                                        fontFamily: 'Roboto',
-                                        color: Colors.white,
-                                      ),
+                              onPressed: () {
+                                if (_formKey.currentState!.validate()) {
+                                  Loading().show(context: context);
+                                  context.read<AuthBloc>().add(
+                                    AuthSignUpEvent(
+                                      _emailController.text.trim(),
+                                      _passwordController.text.trim(),
+                                      _fullName.text.trim().elegent(),
                                     ),
+                                  );
+                                }
+                              },
+                              child: Text(
+                                'Sign Up',
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontFamily: 'Roboto',
+                                  color: Colors.black,
+                                ),
+                              ),
                             );
                           },
                         ),
@@ -209,7 +203,7 @@ class SignupScreen extends StatelessWidget {
                             child: Text(
                               'Login',
                               style: TextStyle(
-                                color: Color(0xFF324646),
+                                color: const Color(0xFFD6A99D),
                                 fontWeight: FontWeight.bold,
                                 fontFamily: 'Roboto',
                                 fontSize: 14,

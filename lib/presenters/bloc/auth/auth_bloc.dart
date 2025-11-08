@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
-import 'package:task_management/common/widgets/loading.dart';
 import 'package:task_management/presenters/supabase/auth_service.dart';
 
 part 'auth_event.dart';

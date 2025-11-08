@@ -4,7 +4,7 @@ import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
 import 'package:task_management/views/manager/widgets/all_tasks_card.dart';
 import 'package:task_management/views/manager/widgets/bottom_sheet.dart';
-import 'package:task_management/views/manager/widgets/task_card.dart';
+import 'package:task_management/common/widgets/task_card.dart';
 
 class AllTasksScreen extends StatelessWidget {
   final List<TasksModel> tasks;

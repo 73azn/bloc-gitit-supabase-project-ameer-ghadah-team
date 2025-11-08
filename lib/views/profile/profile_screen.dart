@@ -13,7 +13,8 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     String? image = profile.avatarUrl;
     return Scaffold(
-      appBar: AppBar(toolbarHeight: 50),
+      backgroundColor: Color(0xFFF0F0F0),
+      appBar: ProfileAppBar(),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -34,7 +35,7 @@ class ProfileScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(26.0),
               child: Column(
-                spacing: 8,
+                spacing: 16,
                 children: [
                   Hero(
                     tag: profile.id,
@@ -47,13 +48,35 @@ class ProfileScreen extends StatelessWidget {
                   ),
 
                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadiusGeometry.all(
+                          Radius.circular(12),
+                        ),
+                      ),
+                      elevation: 1,
+                      overlayColor: Colors.transparent,
+                    ),
                     onPressed: () {
                       MainUserUtils.uploadAvatar(context);
                     },
-                    child: Text("change image"),
+                    child: Text(
+                      "change image".elegent(),
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
-                  Text(profile.fullName!.elegent()),
-                  Text(profile.role.elegent()),
+                  Text("Full Name: ${profile.fullName!.elegent()}"),
+                  Text("Position: ${profile.role.elegent()}"),
+                  if (profile.role == 'manager') ...[
+                    ElevatedButton(
+                      onPressed: () {},
+                      child: Text("Edit Full Name"),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -62,4 +85,27 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+class ProfileAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const ProfileAppBar({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: const Color(0xFFD6A99D),
+      elevation: 4,
+      shadowColor: Colors.black,
+      actions: [
+        IconButton(
+          onPressed: () {},
+          icon: Icon(Icons.logout),
+          color: Colors.red,
+        ),
+      ],
+    );
+  }
+
+  @override
+  Size get preferredSize => Size(100, 40);
 }

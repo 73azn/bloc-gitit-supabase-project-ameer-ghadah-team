@@ -1,7 +1,10 @@
+import 'dart:async';
+import 'dart:nativewrappers/_internal/vm/lib/internal_patch.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:get_it/get_it.dart';
+import 'package:task_management/common/main_user_utils.dart';
 import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
@@ -30,6 +33,13 @@ class ManagerBloc extends Bloc<ManagerEvent, ManagerState> {
     on<UpdateTaskEvent>(_onUpdateTask);
 
     on<ChangeTaskStatusEvent>(_onChangeStatus);
+    on<LoadingManagerEvent>(_updateManagerDashBoard);
+  }
+
+  FutureOr<void> _updateManagerDashBoard(event, emit) async {
+    emit(TaskLoadingState());
+    await MainUserUtils.getAllTasks();
+    emit(TaskLoadedState(mainUser.tasks));
   }
 
   Future<void> _onLoadEmployees(
@@ -41,7 +51,7 @@ class ManagerBloc extends Bloc<ManagerEvent, ManagerState> {
       employees = data;
       if (state is TaskLoadedState) emit(state);
     } catch (e) {
-      print("Error loading employees: $e");
+      printToConsole("Error loading employees: $e");
     }
   }
 
@@ -73,13 +83,13 @@ class ManagerBloc extends Bloc<ManagerEvent, ManagerState> {
 
         emit(TaskLoadedState(currentTasks));
 
-        print("✅ Task added successfully: ${addedTask.toJson()}");
+        printToConsole("✅ Task added successfully: ${addedTask.toJson()}");
       } catch (e) {
         emit(TaskErrorState(e.toString()));
-        print("❌ Error adding task: $e");
+        printToConsole("❌ Error adding task: $e");
       }
     } else {
-      print("⚠️ Cannot add task because current state is not TaskLoadedState");
+      printToConsole("⚠️ Cannot add task because current state is not TaskLoadedState");
     }
   }
 

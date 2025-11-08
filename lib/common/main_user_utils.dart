@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:nativewrappers/_internal/vm/lib/internal_patch.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
@@ -26,7 +27,7 @@ abstract class MainUserUtils {
         throw Exception("unautherized user");
       }
     } on Exception catch (e) {
-      print(e);
+      printToConsole(e.toString());
     }
   }
 
@@ -112,7 +113,10 @@ abstract class MainUserUtils {
           .update(GetIt.I.get<MainUser>().profile.toJson())
           .eq('id', GetIt.I.get<MainUser>().profile.id);
       Loading().hide(context: context);
-      Utils.snackBar(context, "Image uploaded ✅");
+      Utils.snackBar(
+        context,
+        "Image uploaded ✅\nMake user you re login to change the picture 👍🏻",
+      );
       return publicUrl;
     } catch (e) {
       Loading().hide(context: context);

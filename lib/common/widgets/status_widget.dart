@@ -5,7 +5,7 @@ import 'package:task_management/core/models/tasks/tasks_model.dart';
 class StatusWidget extends StatelessWidget {
   StatusWidget({super.key, required this.task});
 
-  final List<String> _in_Progress = ['pending', 'in_progress'];
+  final List<String> _inProgress = ['pending', 'in_progress'];
 
   final TasksModel task;
 
@@ -15,7 +15,7 @@ class StatusWidget extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
       decoration: BoxDecoration(
         border: Border.all(
-          color: _in_Progress.contains(task.status)
+          color: _inProgress.contains(task.status)
               //under progress
               ? (task.status == 'pending'
                     ? const Color.fromARGB(255, 176, 146, 55)
@@ -26,7 +26,7 @@ class StatusWidget extends StatelessWidget {
                     : const Color.fromARGB(255, 196, 69, 69)),
         ),
         borderRadius: BorderRadius.all(Radius.circular(8)),
-        color: _in_Progress.contains(task.status)
+        color: _inProgress.contains(task.status)
             //under progress
             ? (task.status == 'pending'
                   ? const Color.fromARGB(255, 236, 203, 104)

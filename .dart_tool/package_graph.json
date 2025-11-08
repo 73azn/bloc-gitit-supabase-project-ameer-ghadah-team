@@ -8,6 +8,7 @@
       "version": "0.1.0",
       "dependencies": [
         "animated_splash_screen",
+        "bloc",
         "cupertino_icons",
         "dotenv",
         "equatable",
@@ -24,6 +25,7 @@
         "image_picker",
         "intl",
         "json_annotation",
+        "meta",
         "percent_indicator",
         "shimmer_animation",
         "supabase_flutter",
@@ -131,6 +133,18 @@
         "stream_channel",
         "test_api",
         "vector_math"
+      ]
+    },
+    {
+      "name": "meta",
+      "version": "1.16.0",
+      "dependencies": []
+    },
+    {
+      "name": "bloc",
+      "version": "9.1.0",
+      "dependencies": [
+        "meta"
       ]
     },
     {
@@ -465,11 +479,6 @@
       "dependencies": [
         "collection"
       ]
-    },
-    {
-      "name": "meta",
-      "version": "1.16.0",
-      "dependencies": []
     },
     {
       "name": "build_config",
@@ -858,13 +867,6 @@
         "json_annotation",
         "meta",
         "web"
-      ]
-    },
-    {
-      "name": "bloc",
-      "version": "9.1.0",
-      "dependencies": [
-        "meta"
       ]
     },
     {

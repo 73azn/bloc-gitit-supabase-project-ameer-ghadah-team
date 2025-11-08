@@ -8,7 +8,7 @@ import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:task_management/common/extentions/string_extention.dart';
 import 'package:task_management/common/shimmers/shimmers.dart';
 import 'package:task_management/common/utils.dart';
-import 'package:task_management/common/widgets/task_widget.dart';
+import 'package:task_management/common/widgets/task_card.dart';
 import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/presenters/bloc/employee/employee_bloc.dart';
@@ -34,6 +34,7 @@ class EmployeeScreen extends StatelessWidget {
       builder: (context) {
         var bloc = context.read<EmployeeBloc>();
         return Scaffold(
+          backgroundColor: const Color(0xFFF0F0F0),
           appBar: EmployeeAppBar(bloc: bloc),
           body: BlocListener<EmployeeBloc, EmployeeState>(
             listener: (context, state) {
@@ -46,7 +47,7 @@ class EmployeeScreen extends StatelessWidget {
                 acceptedTask: (TasksModel task) {
                   Utils.snackBar(
                     context,
-                    "task ${task.title.short()} accpted!!",
+                    "task ${task.title.short()} accpted 📝",
                   );
                 },
                 finishedTask: (TasksModel task) {
@@ -72,6 +73,7 @@ class EmployeeScreen extends StatelessWidget {
                     children: [
                       UrgentTasksWidget(bloc: bloc),
 
+                      Divider(),
                       TasksWidget(bloc: bloc),
                     ],
                   ),

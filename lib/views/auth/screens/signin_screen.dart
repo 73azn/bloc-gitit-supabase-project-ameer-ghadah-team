@@ -31,7 +31,7 @@ class SigninScreen extends StatelessWidget {
         }
       },
       child: Scaffold(
-        backgroundColor: Color.fromARGB(255, 232, 231, 231),
+        backgroundColor: const Color(0xFFF0F0F0),
         body: Center(
           child: SingleChildScrollView(
             child: SizedBox(
@@ -130,15 +130,7 @@ class SigninScreen extends StatelessWidget {
                         Align(
                           alignment: Alignment.centerLeft,
                           child: TextButton(
-                            onPressed: () {
-                              // Navigator.push(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //     builder: (context) =>
-                              //         ForgotPasswordScreen(),
-                              //   ),
-                              // );
-                            },
+                            onPressed: () {},
                             child: Text(
                               'Forgot Password?',
                               style: TextStyle(
@@ -155,7 +147,7 @@ class SigninScreen extends StatelessWidget {
                           height: 50,
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: Color(0xFF324646),
+                              backgroundColor: const Color(0xFFD6A99D),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(14),
                               ),
@@ -175,8 +167,7 @@ class SigninScreen extends StatelessWidget {
                               'Login',
                               style: TextStyle(
                                 fontSize: 18,
-                                fontFamily: 'Bungee',
-                                color: Colors.white,
+                                color: Colors.black,
                               ),
                             ),
                           ),
@@ -188,10 +179,7 @@ class SigninScreen extends StatelessWidget {
                           children: [
                             Text(
                               "Don't have an account yet? ",
-                              style: TextStyle(
-                                fontFamily: 'Roboto',
-                                fontSize: 14,
-                              ),
+                              style: TextStyle(fontSize: 14),
                             ),
                             GestureDetector(
                               onTap: () {
@@ -200,7 +188,7 @@ class SigninScreen extends StatelessWidget {
                               child: Text(
                                 'Sign Up',
                                 style: TextStyle(
-                                  color: Color(0xFF324646),
+                                  color: const Color(0xFFD6A99D),
                                   fontWeight: FontWeight.bold,
                                   fontFamily: 'Bungee',
                                   fontSize: 14,
