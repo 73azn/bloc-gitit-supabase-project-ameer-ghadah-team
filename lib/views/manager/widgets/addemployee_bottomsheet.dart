@@ -1,48 +1,38 @@
 import 'package:flutter/material.dart';
-import 'package:task_management/presenters/supabase/employee_service.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
 
-class AddEmployeeBottomSheet extends StatefulWidget {
-  const AddEmployeeBottomSheet({super.key});
+class AddEmployeeBottomSheet extends StatelessWidget {
+   AddEmployeeBottomSheet({super.key});
 
-  @override
-  State<AddEmployeeBottomSheet> createState() => _AddEmployeeBottomSheetState();
-}
-
-class _AddEmployeeBottomSheetState extends State<AddEmployeeBottomSheet> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _fullnameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
 
-  final EmployeeService _employeeService = EmployeeService();
+  void _onAddEmployee(BuildContext context) {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+    final fullName = _fullnameController.text.trim();
 
-  bool isLoading = false;
-
-  void _addEmployee() async {
-    if (_emailController.text.isEmpty || _passwordController.text.isEmpty) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Enter all fields")));
+    if (email.isEmpty || password.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please fill all fields")),
+      );
       return;
     }
 
-    setState(() => isLoading = true);
+    context.read<ManagerBloc>().add(
+          AddEmployeeEvent(
+            email: email,
+            password: password,
+            fullName: fullName,
+          ),
+        );
 
-    try {
-      await _employeeService.addEmployee(
-        email: _emailController.text,
-        password: _passwordController.text,
-      );
-      Navigator.pop(context);
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text("Employee added")));
-    } catch (e) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Error: $e")));
-    } finally {
-      setState(() => isLoading = false);
-    }
+    Navigator.pop(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text("Employee added successfully")),
+    );
   }
 
   @override
@@ -61,7 +51,7 @@ class _AddEmployeeBottomSheetState extends State<AddEmployeeBottomSheet> {
             const SizedBox(height: 12),
             TextField(
               controller: _fullnameController,
-              decoration: const InputDecoration(labelText: "Full name"),
+              decoration: const InputDecoration(labelText: "Full Name"),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -78,10 +68,8 @@ class _AddEmployeeBottomSheetState extends State<AddEmployeeBottomSheet> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: isLoading ? null : _addEmployee,
-                child: isLoading
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text("Add Employee"),
+                onPressed: () => _onAddEmployee(context),
+                child: const Text("Add Employee"),
               ),
             ),
           ],

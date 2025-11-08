@@ -89,7 +89,7 @@ class AllTasksCard extends StatelessWidget {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.of(context, rootNavigator: true).pop(),
             child: const Text('Cancel'),
           ),
           ElevatedButton(
@@ -118,7 +118,7 @@ class AllTasksCard extends StatelessWidget {
         content: const Text('Are you sure you want to delete this task?'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.of(context, rootNavigator: true).pop(),
             child: const Text('Cancel'),
           ),
           ElevatedButton(

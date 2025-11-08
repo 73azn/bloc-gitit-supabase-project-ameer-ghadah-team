@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
-import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/views/manager/widgets/addemployee_bottomsheet.dart';
 
 class ManageEmployeesScreen extends StatelessWidget {
@@ -16,7 +14,7 @@ class ManageEmployeesScreen extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (_) => const AddEmployeeBottomSheet(),
+      builder: (_) => AddEmployeeBottomSheet(),
     );
   }
 
@@ -109,65 +107,6 @@ class ManageEmployeesScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      if (employeeTasks.isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        LinearProgressIndicator(
-                          value: completionPercentage / 100,
-                          color: Colors.green,
-                          backgroundColor: Colors.grey[300],
-                        ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          height: 100,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: employeeTasks.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 8),
-                            itemBuilder: (context, taskIndex) {
-                              final task = employeeTasks[taskIndex];
-                              return Container(
-                                width: 150,
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.grey,
-                                      blurRadius: 4,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      task.title,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      task.status,
-                                      style: TextStyle(
-                                        color:
-                                            task.status.toLowerCase() ==
-                                                'completed'
-                                            ? Colors.green
-                                            : Colors.orange,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 );
