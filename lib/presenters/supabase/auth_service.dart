@@ -1,5 +1,3 @@
-import 'dart:nativewrappers/_internal/vm/lib/internal_patch.dart';
-
 import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:task_management/common/main_user_utils.dart';
@@ -20,7 +18,7 @@ class AuthService {
       await MainUserUtils.init(user);
       return true;
     } catch (e) {
-      printToConsole(e.toString());
+      print(e.toString());
       return false;
     }
   }
@@ -46,7 +44,7 @@ class AuthService {
       await MainUserUtils.init(user);
       return true;
     } catch (e) {
-      printToConsole(e.toString());
+      print(e.toString());
       return false;
     }
   }

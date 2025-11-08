@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:nativewrappers/_internal/vm/lib/internal_patch.dart';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -51,7 +50,7 @@ class ManagerBloc extends Bloc<ManagerEvent, ManagerState> {
       employees = data;
       if (state is TaskLoadedState) emit(state);
     } catch (e) {
-      printToConsole("Error loading employees: $e");
+      print("Error loading employees: $e");
     }
   }
 
@@ -83,13 +82,13 @@ class ManagerBloc extends Bloc<ManagerEvent, ManagerState> {
 
         emit(TaskLoadedState(currentTasks));
 
-        printToConsole("✅ Task added successfully: ${addedTask.toJson()}");
+        print("✅ Task added successfully: ${addedTask.toJson()}");
       } catch (e) {
         emit(TaskErrorState(e.toString()));
-        printToConsole("❌ Error adding task: $e");
+        print("❌ Error adding task: $e");
       }
     } else {
-      printToConsole("⚠️ Cannot add task because current state is not TaskLoadedState");
+      print("⚠️ Cannot add task because current state is not TaskLoadedState");
     }
   }
 
