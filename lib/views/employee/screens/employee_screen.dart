@@ -1,9 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:syncfusion_flutter_calendar/calendar.dart';
 import 'package:task_management/common/widgets/task_widget.dart';
+import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/presenters/bloc/employee/employee_bloc.dart';
 import 'package:task_management/views/employee/utils/employee_utils.dart';
@@ -14,6 +17,7 @@ import 'package:task_management/views/employee/widgets/important_task_widget.dar
 part 'package:task_management/views/employee/widgets/tasks_widget.dart';
 part 'package:task_management/views/employee/widgets/over_all_tasks_widget.dart';
 part 'package:task_management/views/employee/widgets/urgent_tasks_widget.dart';
+part 'calendar_screen.dart';
 
 final _showOnly = ['pending', 'in_progress'];
 final _finishedOnly = ['completed', 'cancelled'];
@@ -23,56 +27,53 @@ class EmployeeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => EmployeeBloc(),
-      child: Builder(
-        builder: (context) {
-          var bloc = context.read<EmployeeBloc>();
-          return Scaffold(
-            appBar: EmployeeAppBar(bloc: bloc),
-            body: BlocListener<EmployeeBloc, EmployeeState>(
-              listener: (context, state) {},
-              child: NestedScrollView(
-                headerSliverBuilder:
-                    (BuildContext context, bool innerBoxIsScrolled) {
-                      return [OverAllTasksWidget(bloc: bloc)];
-                    },
-
-                body: RefreshIndicator(
-                  onRefresh: () async {
-                    bloc.add(EmployeeEvent.refresh(bloc.mainUser));
+    return Builder(
+      builder: (context) {
+        var bloc = context.read<EmployeeBloc>();
+        return Scaffold(
+          appBar: EmployeeAppBar(bloc: bloc),
+          body: BlocListener<EmployeeBloc, EmployeeState>(
+            listener: (context, state) {},
+            child: NestedScrollView(
+              headerSliverBuilder:
+                  (BuildContext context, bool innerBoxIsScrolled) {
+                    return [OverAllTasksWidget(bloc: bloc)];
                   },
-                  child: SafeArea(
-                    child: Column(
-                      children: [
-                        UrgentTasksWidget(bloc: bloc),
-                        SizedBox(
-                          width: double.infinity,
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 4,
-                            ),
-                            child: Text(
-                              textAlign: TextAlign.center,
-                              "All tasks",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                              ),
+
+              body: RefreshIndicator(
+                onRefresh: () async {
+                  bloc.add(EmployeeEvent.refresh(bloc.mainUser));
+                },
+                child: SafeArea(
+                  child: Column(
+                    children: [
+                      UrgentTasksWidget(bloc: bloc),
+                      SizedBox(
+                        width: double.infinity,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 4,
+                          ),
+                          child: Text(
+                            textAlign: TextAlign.center,
+                            "All tasks",
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
-                        TasksWidget(bloc: bloc),
-                      ],
-                    ),
+                      ),
+                      TasksWidget(bloc: bloc),
+                    ],
                   ),
                 ),
               ),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }

@@ -23,9 +23,9 @@ class OverAllTasksWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: 100, maxHeight: 80),
+                    constraints: BoxConstraints(maxWidth: 150, maxHeight: 80),
                     child: Text(
-                      "overall task",
+                      "Task tracker",
                       overflow: TextOverflow.clip,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
@@ -45,9 +45,11 @@ class OverAllTasksWidget extends StatelessWidget {
                       elevation: 0,
                       overlayColor: Colors.transparent,
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      context.push('/employee/cal');
+                    },
                     child: Text(
-                      "view tasks",
+                      "View Calander",
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -66,7 +68,7 @@ class OverAllTasksWidget extends StatelessWidget {
                       .toList();
 
                   double percent = bloc.mainUser.tasks.isEmpty
-                      ? 0.0
+                      ? 1
                       : completed.length / bloc.mainUser.tasks.length;
 
                   return TweenAnimationBuilder<double>(

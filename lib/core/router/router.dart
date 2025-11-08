@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/presenters/bloc/auth/auth_bloc.dart';
+import 'package:task_management/presenters/bloc/employee/employee_bloc.dart';
 import 'package:task_management/presenters/supabase/auth_service.dart';
 import 'package:task_management/views/auth/screens/signin_screen.dart';
 import 'package:task_management/views/auth/screens/signup_screen.dart';
@@ -15,7 +16,20 @@ abstract class AppRouter {
   static final GoRouter config = GoRouter(
     initialLocation: '/auth/login',
     routes: <RouteBase>[
-      GoRoute(path: '/employee', builder: (context, state) => EmployeeScreen()),
+      ShellRoute(
+        routes: [
+          GoRoute(
+            path: '/employee',
+            builder: (context, state) => EmployeeScreen(),
+          ),
+          GoRoute(
+            path: '/employee/cal',
+            builder: (context, state) => CalendarScreen(),
+          ),
+        ],
+        builder: (context, state, child) =>
+            BlocProvider(create: (context) => EmployeeBloc(), child: child),
+      ),
       GoRoute(path: '/manager', builder: (context, state) => ManagerScreen()),
 
       ShellRoute(

@@ -32,21 +32,15 @@ Future<dynamic> simpleTaskAction(
                   ),
                 ),
                 Divider(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 4,
-                  ),
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: 150),
+                Expanded(
+                  child: SingleChildScrollView(
                     child: Text(
-                      overflow: TextOverflow.fade,
-
                       task.description,
                       style: TextStyle(fontSize: 18),
                     ),
                   ),
                 ),
+                Divider(),
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 16,

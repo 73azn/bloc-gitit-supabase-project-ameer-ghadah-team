@@ -53,9 +53,7 @@ class TasksWidget extends StatelessWidget {
                         final task = otherTasks[index];
                         simpleTaskAction(
                           () {
-                            bloc.add(
-                              EmployeeEvent.taskAccpted(otherTasks[index]),
-                            );
+                            bloc.add(EmployeeEvent.taskEdit(otherTasks[index]));
                             context.pop();
                           },
                           context,

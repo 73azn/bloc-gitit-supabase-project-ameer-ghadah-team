@@ -42,7 +42,23 @@ class UrgentTasksWidget extends StatelessWidget {
                       ),
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (BuildContext context, int index) {
-                        return ImportantTaskWidget(task: importantTasks[index]);
+                        return GestureDetector(
+                          onTap: () {
+                            simpleTaskAction(
+                              () {
+                                bloc.add(
+                                  EmployeeEvent.taskEdit(importantTasks[index]),
+                                );
+                                context.pop();
+                              },
+                              context,
+                              importantTasks[index],
+                            );
+                          },
+                          child: ImportantTaskWidget(
+                            task: importantTasks[index],
+                          ),
+                        );
                       },
                       separatorBuilder: (BuildContext context, int index) {
                         return SizedBox(width: 16);
