@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:nativewrappers/_internal/vm/lib/internal_patch.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
@@ -27,7 +26,7 @@ abstract class MainUserUtils {
         throw Exception("unautherized user");
       }
     } on Exception catch (e) {
-      printToConsole(e.toString());
+      print(e.toString());
     }
   }
 
