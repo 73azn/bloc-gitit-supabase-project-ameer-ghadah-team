@@ -66,7 +66,7 @@ class OverAllTasksWidget extends StatelessWidget {
                         (element) => _finishedOnly.contains(element.status),
                       )
                       .toList();
-
+//
                   double percent = bloc.mainUser.tasks.isEmpty
                       ? 1
                       : completed.length / bloc.mainUser.tasks.length;
