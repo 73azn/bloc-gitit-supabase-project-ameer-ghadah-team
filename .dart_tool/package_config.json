@@ -62,12 +62,6 @@
       "languageVersion": "3.4"
     },
     {
-      "name": "basic_utils",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/basic_utils-5.5.4",
-      "packageUri": "lib/",
-      "languageVersion": "2.18"
-    },
-    {
       "name": "bloc",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/bloc-9.1.0",
       "packageUri": "lib/",
@@ -78,24 +72,6 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/boolean_selector-2.1.2",
       "packageUri": "lib/",
       "languageVersion": "3.1"
-    },
-    {
-      "name": "box",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/box-0.3.7",
-      "packageUri": "lib/",
-      "languageVersion": "2.14"
-    },
-    {
-      "name": "bson",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/bson-3.0.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
-      "name": "buffer",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/buffer-1.2.3",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
     },
     {
       "name": "build",
@@ -138,12 +114,6 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/characters-1.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.4"
-    },
-    {
-      "name": "charcode",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/charcode-1.4.0",
-      "packageUri": "lib/",
-      "languageVersion": "3.0"
     },
     {
       "name": "checked_yaml",
@@ -206,12 +176,6 @@
       "languageVersion": "3.7"
     },
     {
-      "name": "decimal",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/decimal-2.3.3",
-      "packageUri": "lib/",
-      "languageVersion": "2.14"
-    },
-    {
       "name": "dotenv",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/dotenv-4.2.0",
       "packageUri": "lib/",
@@ -270,6 +234,12 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/flutter_lints-5.0.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
+    },
+    {
+      "name": "flutter_localizations",
+      "rootUri": "file:///Users/ghadahalhamdan/development/flutter/packages/flutter_localizations",
+      "packageUri": "lib/",
+      "languageVersion": "3.8"
     },
     {
       "name": "flutter_sticky_header",
@@ -338,12 +308,6 @@
       "languageVersion": "3.7"
     },
     {
-      "name": "googleapis_auth",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/googleapis_auth-1.4.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.19"
-    },
-    {
       "name": "gotrue",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/gotrue-2.16.0",
       "packageUri": "lib/",
@@ -369,9 +333,9 @@
     },
     {
       "name": "http",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/http-0.13.6",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/http-1.5.0",
       "packageUri": "lib/",
-      "languageVersion": "2.19"
+      "languageVersion": "3.4"
     },
     {
       "name": "http_multi_server",
@@ -408,12 +372,6 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/isolate_channel-0.2.2+1",
       "packageUri": "lib/",
       "languageVersion": "3.0"
-    },
-    {
-      "name": "js",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/js-0.6.7",
-      "packageUri": "lib/",
-      "languageVersion": "2.19"
     },
     {
       "name": "json_annotation",
@@ -488,18 +446,6 @@
       "languageVersion": "3.2"
     },
     {
-      "name": "mongo_dart",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/mongo_dart-0.8.2",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
-      "name": "mongo_dart_query",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/mongo_dart_query-3.0.0",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
       "name": "nested",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/nested-1.0.0",
       "packageUri": "lib/",
@@ -510,12 +456,6 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/package_config-2.2.0",
       "packageUri": "lib/",
       "languageVersion": "3.4"
-    },
-    {
-      "name": "packages_extensions",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/packages_extensions-0.1.0",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
     },
     {
       "name": "page_transition",
@@ -584,34 +524,16 @@
       "languageVersion": "3.0"
     },
     {
-      "name": "pointycastle",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/pointycastle-3.9.1",
-      "packageUri": "lib/",
-      "languageVersion": "3.2"
-    },
-    {
       "name": "pool",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/pool-1.5.2",
       "packageUri": "lib/",
       "languageVersion": "3.4"
     },
     {
-      "name": "postgres",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/postgres-2.6.4",
-      "packageUri": "lib/",
-      "languageVersion": "3.0"
-    },
-    {
       "name": "postgrest",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/postgrest-2.5.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
-    },
-    {
-      "name": "power_extensions",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/power_extensions-0.2.3",
-      "packageUri": "lib/",
-      "languageVersion": "3.4"
     },
     {
       "name": "provider",
@@ -632,22 +554,10 @@
       "languageVersion": "3.6"
     },
     {
-      "name": "rational",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/rational-2.2.3",
-      "packageUri": "lib/",
-      "languageVersion": "2.14"
-    },
-    {
       "name": "realtime_client",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/realtime_client-2.6.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
-    },
-    {
-      "name": "recase",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/recase-4.1.0",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
     },
     {
       "name": "retry",
@@ -658,18 +568,6 @@
     {
       "name": "rxdart",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/rxdart-0.28.0",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
-      "name": "sasl_scram",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/sasl_scram-0.1.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
-      "name": "saslprep",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/saslprep-1.0.3",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -794,6 +692,30 @@
       "languageVersion": "3.3"
     },
     {
+      "name": "syncfusion_flutter_calendar",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/syncfusion_flutter_calendar-31.2.5",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
+      "name": "syncfusion_flutter_core",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/syncfusion_flutter_core-31.2.5",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
+      "name": "syncfusion_flutter_datepicker",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/syncfusion_flutter_datepicker-31.2.5",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
+      "name": "syncfusion_localizations",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/syncfusion_localizations-31.2.5",
+      "packageUri": "lib/",
+      "languageVersion": "3.7"
+    },
+    {
       "name": "synchronized",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/synchronized-3.4.0",
       "packageUri": "lib/",
@@ -812,6 +734,12 @@
       "languageVersion": "3.5"
     },
     {
+      "name": "timezone",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/timezone-0.10.1",
+      "packageUri": "lib/",
+      "languageVersion": "2.19"
+    },
+    {
       "name": "type_plus",
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/type_plus-2.1.1",
       "packageUri": "lib/",
@@ -822,12 +750,6 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/typed_data-1.4.0",
       "packageUri": "lib/",
       "languageVersion": "3.5"
-    },
-    {
-      "name": "unorm_dart",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/unorm_dart-0.3.2",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
     },
     {
       "name": "url_launcher",
@@ -879,9 +801,9 @@
     },
     {
       "name": "uuid",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/uuid-3.0.7",
+      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/uuid-4.5.2",
       "packageUri": "lib/",
-      "languageVersion": "2.12"
+      "languageVersion": "3.0"
     },
     {
       "name": "value_layout_builder",
@@ -900,12 +822,6 @@
       "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/vm_service-15.0.2",
       "packageUri": "lib/",
       "languageVersion": "3.5"
-    },
-    {
-      "name": "vy_string_utils",
-      "rootUri": "file:///Users/ghadahalhamdan/.pub-cache/hosted/pub.dev/vy_string_utils-0.4.6",
-      "packageUri": "lib/",
-      "languageVersion": "3.4"
     },
     {
       "name": "watcher",

@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/presenters/supabase/employee_service.dart';
+import 'package:task_management/core/models/tasks/tasks_model.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
+import 'package:uuid/uuid.dart';
 
 class AddTaskBottomSheet extends StatefulWidget {
   const AddTaskBottomSheet({super.key});
@@ -12,16 +17,22 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _deadlineController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
-
   final EmployeeService _employeeService = EmployeeService();
 
   String? _selectedEmployeeId;
-  String? _selectedPriority;
+  String _selectedPriority = 'Low';
+  String _selectedStatus = 'pending';
 
-  List<Map<String, dynamic>> employees = [];
+  List<ProfileModel> employees = [];
   bool isLoadingEmployees = true;
 
   final List<String> priorities = ['Low', 'Medium', 'High', 'Urgent'];
+  final List<String> statuses = [
+    'pending',
+    'in_progress',
+    'completed',
+    'cancelled',
+  ];
 
   @override
   void initState() {
@@ -40,8 +51,36 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
       setState(() => isLoadingEmployees = false);
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('Error loading employees')));
+      ).showSnackBar(const SnackBar(content: Text('Error loading employees')));
     }
+  }
+
+  void _saveTask() {
+    if (_titleController.text.isEmpty ||
+        _selectedEmployeeId == null ||
+        _deadlineController.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please fill all required fields')),
+      );
+      return;
+    }
+
+    final uuid = Uuid();
+    final newTask = TasksModel(
+      id: uuid.v4(),
+      title: _titleController.text,
+      description: _descriptionController.text,
+      status: _selectedStatus.toLowerCase(),
+      priority: _selectedPriority.toLowerCase(),
+      dueDate: _deadlineController.text,
+      createdBy: context.read<ManagerBloc>().mainUser.profile.id,
+      assignedTo: _selectedEmployeeId!,
+      createdAt: DateTime.now().toIso8601String(),
+    );
+
+    context.read<ManagerBloc>().add(AddTaskEvent(newTask));
+
+    Navigator.pop(context);
   }
 
   @override
@@ -87,42 +126,39 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
               style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
             ),
             const SizedBox(height: 10),
-
             if (isLoadingEmployees)
               const Center(child: CircularProgressIndicator())
             else if (employees.isEmpty)
               const Text("No employees found.")
             else
               SizedBox(
-                height: 70,
+                height: 80,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   itemCount: employees.length,
                   separatorBuilder: (_, __) => const SizedBox(width: 12),
                   itemBuilder: (context, index) {
                     final employee = employees[index];
-                    final name = employee['name'] ?? 'Unknown';
-                    final avatarUrl = employee['avatar'];
-                    final id = employee['id'];
-                    final isSelected = _selectedEmployeeId == id;
+                    final isSelected = _selectedEmployeeId == employee.id;
 
                     return GestureDetector(
                       onTap: () {
                         setState(() {
-                          _selectedEmployeeId = id;
+                          _selectedEmployeeId = employee.id;
                         });
                       },
                       child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           CircleAvatar(
                             radius: 24,
                             backgroundColor: isSelected
                                 ? Colors.blue
                                 : Colors.grey[300],
-                            backgroundImage: avatarUrl != null
-                                ? NetworkImage(avatarUrl)
+                            backgroundImage: employee.avatarUrl != null
+                                ? NetworkImage(employee.avatarUrl!)
                                 : null,
-                            child: avatarUrl == null
+                            child: employee.avatarUrl == null
                                 ? Icon(
                                     Icons.person,
                                     color: isSelected
@@ -133,7 +169,7 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            name,
+                            employee.fullName ?? "Unknown",
                             style: TextStyle(
                               fontWeight: isSelected
                                   ? FontWeight.bold
@@ -178,6 +214,21 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
             const SizedBox(height: 20),
 
             DropdownButtonFormField<String>(
+              initialValue: _selectedStatus,
+              decoration: InputDecoration(
+                labelText: "Status",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              items: statuses
+                  .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                  .toList(),
+              onChanged: (value) => setState(() => _selectedStatus = value!),
+            ),
+            const SizedBox(height: 20),
+
+            DropdownButtonFormField<String>(
               initialValue: _selectedPriority,
               decoration: InputDecoration(
                 labelText: "Priority",
@@ -188,9 +239,7 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
               items: priorities
                   .map((p) => DropdownMenuItem(value: p, child: Text(p)))
                   .toList(),
-              onChanged: (value) => setState(() {
-                _selectedPriority = value;
-              }),
+              onChanged: (value) => setState(() => _selectedPriority = value!),
             ),
             const SizedBox(height: 20),
 
@@ -209,11 +258,9 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
+                onPressed: _saveTask,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Color(0xFF9CAFAA),
+                  backgroundColor: const Color(0xFF9CAFAA),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),

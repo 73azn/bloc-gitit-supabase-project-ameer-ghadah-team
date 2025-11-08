@@ -12,9 +12,15 @@ class TaskService {
         .toList();
   }
 
-  Future<void> addTask(TasksModel task) async {
-    await client.from(table).insert(task.toJson());
-  }
+Future<TasksModel> addTask(TasksModel task) async {
+  final response = await client
+      .from('tasks')
+      .insert(task.toJson())
+      .select()
+      .single(); 
+
+  return TasksModel.fromJson(response);
+}
 
   Future<void> updateTask(String id, Map<String, dynamic> data) async {
     await client.from(table).update(data).eq('id', id);
