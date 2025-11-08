@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
 import 'package:task_management/views/manager/widgets/bottom_sheet.dart';
+import 'package:task_management/views/manager/widgets/task_card.dart';
 
 class ManagerScreen extends StatelessWidget {
   const ManagerScreen({super.key});
@@ -11,7 +11,7 @@ class ManagerScreen extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF0F0F0),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -26,35 +26,42 @@ class ManagerScreen extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final bloc = context.read<ManagerBloc>();
-          final manager = bloc.mainUser.profile;
 
           return Scaffold(
-            backgroundColor: const Color(0xFFEEEEEE),
+            backgroundColor: const Color(0xFFF0F0F0),
             appBar: AppBar(
-              backgroundColor: const Color(0xFFEEEEEE),
-              elevation: 0,
+              shadowColor: Colors.black,
+              elevation: 4,
+              backgroundColor: const Color(0xFFD6A99D),
               title: Row(
                 children: [
                   CircleAvatar(
                     radius: 24,
                     backgroundColor: const Color(0xFFFBF3D5),
-                    backgroundImage: manager.avatarUrl != null
-                        ? NetworkImage(manager.avatarUrl!)
+                    backgroundImage: bloc.mainUser.profile.avatarUrl != null
+                        ? NetworkImage(bloc.mainUser.profile.avatarUrl!)
                         : null,
-                    child: manager.avatarUrl == null
-                        ? const Icon(Icons.person, color: Color(0xFFA2AF9B))
+                    child: bloc.mainUser.profile.avatarUrl == null
+                        ? const Icon(Icons.person, color: Color(0xFF9CAFAA))
                         : null,
                   ),
                   const SizedBox(width: 12),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text("Hello!", style: TextStyle(fontSize: 16)),
+                      const Text(
+                        "Hello!",
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: Color(0xFF4C4C4C),
+                        ),
+                      ),
                       Text(
-                        manager.fullName ?? "Manager",
+                        bloc.mainUser.profile.fullName!,
                         style: const TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
+                          color: Color(0xFF384937),
                         ),
                       ),
                     ],
@@ -62,98 +69,158 @@ class ManagerScreen extends StatelessWidget {
                 ],
               ),
             ),
-
             body: BlocBuilder<ManagerBloc, ManagerState>(
               builder: (context, state) {
-                if (state is TaskLoadingState) {
-                  return const Center(child: CircularProgressIndicator());
-                } else if (state is TaskLoadedState) {
-                  final tasks = state.tasks;
+                if (state is TaskLoadedState) {
+                  final urgentTasks = state.tasks
+                      .where((task) => task.priority.toLowerCase() == 'urgent')
+                      .toList();
 
-                  if (tasks.isEmpty) {
-                    return const Center(
-                      child: Text(
-                        "No tasks yet.",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 18, color: Colors.grey),
-                      ),
-                    );
+                  final completedTasks = state.tasks
+                      .where((task) => task.status.toLowerCase() == 'completed')
+                      .toList();
+
+                  double completionPercentage = 0;
+                  if (state.tasks.isNotEmpty) {
+                    completionPercentage =
+                        (completedTasks.length / state.tasks.length) * 100;
                   }
 
-                  return ListView.builder(
-                    padding: const EdgeInsets.all(16),
-                    itemCount: tasks.length,
-                    itemBuilder: (context, index) {
-                      final task = tasks[index];
-                      return _TaskCard(task: task);
-                    },
-                  );
-                } else if (state is TaskErrorState) {
-                  return Center(
-                    child: Text(
-                      "Error: ${state.msg}",
-                      style: const TextStyle(color: Colors.red),
+                  return Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Title
+                        const Text(
+                          "All Tasks",
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Completion rectangle
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFD6A99D),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                "Completed Tasks",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.white70,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              LinearProgressIndicator(
+                                value: completionPercentage / 100,
+                                color: Colors.white,
+                                backgroundColor: Colors.white24,
+                                minHeight: 12,
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                "${completionPercentage.toStringAsFixed(0)}% Completed",
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: ElevatedButton(
+                                  onPressed: () {
+                                    // Navigator.push(
+                                    //   context,
+                                    //   MaterialPageRoute(
+                                    //     builder: (_) =>
+                                    //         AllTasksScreen(tasks: state.tasks),
+                                    //   ),
+                                    // );
+                                  },
+                                  style: ElevatedButton.styleFrom(
+                                    backgroundColor: Colors.white,
+                                  ),
+                                  child: const Text(
+                                    "All Tasks",
+                                    style: TextStyle(color: Colors.black87),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+
+                        // Urgent Tasks Header
+                        const Text(
+                          "Urgent Tasks",
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black87,
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Urgent Tasks List
+                        Expanded(
+                          child: urgentTasks.isEmpty
+                              ? const Center(
+                                  child: Text(
+                                    "No urgent tasks yet.",
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                )
+                              : ListView.builder(
+                                  itemCount: urgentTasks.length,
+                                  itemBuilder: (context, index) {
+                                    final task = urgentTasks[index];
+                                    return TaskCard(task: task);
+                                  },
+                                ),
+                        ),
+                      ],
                     ),
                   );
+                }
+
+                if (state is TaskLoadingState) {
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 return const SizedBox.shrink();
               },
             ),
-
             floatingActionButton: FloatingActionButton.extended(
               onPressed: () => _showAddTaskSheet(context),
-              backgroundColor: Colors.blue,
-              label: const Text("Add Task"),
-              icon: const Icon(Icons.add),
+              backgroundColor: const Color(0xFF9CAFAA),
+              label: const Text(
+                "Add Task",
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
+              ),
+              icon: const Icon(Icons.add, color: Colors.white),
             ),
           );
         },
-      ),
-    );
-  }
-}
-
-class _TaskCard extends StatelessWidget {
-  final TasksModel task;
-  const _TaskCard({required this.task});
-
-  Color _priorityColor(String priority) {
-    switch (priority.toLowerCase()) {
-      case 'urgent':
-        return Colors.redAccent;
-      case 'high':
-        return Colors.orangeAccent;
-      case 'medium':
-        return Colors.amber;
-      case 'low':
-        return Colors.green;
-      default:
-        return Colors.grey;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final color = _priorityColor(task.priority);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      elevation: 3,
-      child: ListTile(
-        title: Text(
-          task.title,
-          style: const TextStyle(fontWeight: FontWeight.bold),
-        ),
-        subtitle: Text("Due: ${task.dueDate}"),
-        trailing: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-          child: Text(
-            task.priority,
-            style: TextStyle(color: color, fontWeight: FontWeight.bold),
-          ),
-        ),
       ),
     );
   }

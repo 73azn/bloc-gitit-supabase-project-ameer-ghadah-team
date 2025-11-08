@@ -38,9 +38,9 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
       });
     } catch (e) {
       setState(() => isLoadingEmployees = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error loading employees: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error loading employees')));
     }
   }
 
@@ -71,7 +71,6 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
             ),
             const SizedBox(height: 20),
 
-            // Title
             TextField(
               controller: _titleController,
               decoration: InputDecoration(
@@ -83,7 +82,6 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
             ),
             const SizedBox(height: 20),
 
-            // Employee Section
             const Text(
               "Assign to",
               style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
@@ -118,8 +116,9 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
                         children: [
                           CircleAvatar(
                             radius: 24,
-                            backgroundColor:
-                                isSelected ? Colors.blue : Colors.grey[300],
+                            backgroundColor: isSelected
+                                ? Colors.blue
+                                : Colors.grey[300],
                             backgroundImage: avatarUrl != null
                                 ? NetworkImage(avatarUrl)
                                 : null,
@@ -153,7 +152,6 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
 
             const SizedBox(height: 20),
 
-            // Deadline
             TextField(
               controller: _deadlineController,
               readOnly: true,
@@ -179,7 +177,6 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
             ),
             const SizedBox(height: 20),
 
-            // Priority dropdown
             DropdownButtonFormField<String>(
               initialValue: _selectedPriority,
               decoration: InputDecoration(
@@ -197,7 +194,6 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
             ),
             const SizedBox(height: 20),
 
-            // Description
             TextField(
               controller: _descriptionController,
               maxLines: 3,
@@ -210,16 +206,14 @@ class _AddTaskBottomSheetState extends State<AddTaskBottomSheet> {
             ),
             const SizedBox(height: 30),
 
-            // Save button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 onPressed: () {
-                  
                   Navigator.pop(context);
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blue,
+                  backgroundColor: Color(0xFF9CAFAA),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
