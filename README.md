@@ -38,15 +38,23 @@ A Flutter-based task management system with employee and manager roles, built wi
 
 
 ## 📸 Screenshots & recordings
-<img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/63ee9cf2-c315-4efe-bc48-3f9095381db5" />
 
-<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/e8b2d13a-73b4-4e07-8cb9-d3b8b699947d" />
-
-<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/9db63839-fb4d-429a-996c-84d72813176f" />
-
-<img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/bd4e70d6-0ab9-42a5-b134-197843412dbc" />
-
-
+<table>
+  <tr>
+    <td>
+      <img src="<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/cd92b2ad-2913-4271-b82a-d6dc78e4324e" />
+" alt="Kitten 1" width="300">
+    </td>
+    <td>
+      <img src="<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/2ec2e606-a40f-4f4b-94ef-fb00467cb861" />
+" alt="Kitten 2" width="300">
+    </td>
+    <td>
+      <<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/d3c4a510-b5a1-45cd-8bd8-f217ec1e64e1" />
+" alt="Kitten 3" width="300">
+    </td>
+  </tr>
+</table>
 
 
 
