@@ -3,9 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/common/shimmers/shimmers.dart';
 import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
-import 'package:task_management/views/manager/screens/all_tasks.dart';
-import 'package:task_management/views/manager/screens/manage_employee_screen.dart';
-import 'package:task_management/views/manager/widgets/bottom_sheet.dart';
 import 'package:task_management/common/widgets/task_card.dart';
 
 class ManagerScreen extends StatelessWidget {
@@ -16,7 +13,7 @@ class ManagerScreen extends StatelessWidget {
     final bloc = context.read<ManagerBloc>();
 
     bloc.add(LoadTasksEvent());
-    //bloc.add(LoadEmployeesEvent());
+    bloc.add(LoadEmployeesEvent());
 
     return Scaffold(
       backgroundColor: const Color(0xFFF0F0F0),

@@ -12,11 +12,31 @@ class TaskLoadingState extends ManagerState {}
 
 class TaskLoadedState extends ManagerState {
   final List<TasksModel> tasks;
-  const TaskLoadedState(this.tasks);
+  final List<ProfileModel> employees;
+  final bool isLoadingEmployees;
+
+  const TaskLoadedState(
+    this.tasks, {
+    this.employees = const [],
+    this.isLoadingEmployees = false,
+  });
+
+  TaskLoadedState copyWith({
+    List<TasksModel>? tasks,
+    List<ProfileModel>? employees,
+    bool? isLoadingEmployees,
+  }) {
+    return TaskLoadedState(
+      tasks ?? this.tasks,
+      employees: employees ?? this.employees,
+      isLoadingEmployees: isLoadingEmployees ?? this.isLoadingEmployees,
+    );
+  }
 
   @override
-  List<Object?> get props => [tasks];
+  List<Object?> get props => [tasks, employees, isLoadingEmployees];
 }
+
 
 class TaskErrorState extends ManagerState {
   final String msg;
