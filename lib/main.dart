@@ -7,24 +7,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await setupInit();
-  // await Supabase.initialize(
-  //   url: 'https://lbqdhasdxaxwkeazlwiu.supabase.co',
-  //   anonKey:
-  //       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxicWRoYXNkeGF4d2tlYXpsd2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIxOTg4MDEsImV4cCI6MjA3Nzc3NDgwMX0.yriT_O63XVKYIoiw0Xdzt9G0j-XJWCqtLVMr2a5kqPo',
-  // );
 
-  // await dotenv.load(fileName: ".env");
-  // print(dotenv.env['urlSupabase']);
-  // print(dotenv.env['keySupabase']);
-  //===============================================
-  // final AuthService auth = AuthService();
-  // final signupSuccess = await auth.signup(
-  //   email: 'ghadah@gmail.com',
-  //   password: 'ghadah10',
-  //   fullName: 'Ghadah alhamdan',
-  // );
-
-  // print(signupSuccess);
   runApp(const MainApp());
 }
 
