@@ -41,11 +41,7 @@ A Flutter-based task management system with employee and manager roles, built wi
 
 | Login Screen | Add employee | Employee dashboard | Profile |
 | :---: | :---: | :---: | :---: |
-| ![login](<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/81fb9114-d6c5-4a50-bbfb-08e5f3d0193d" />
-) |  ![add](<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/ff900be6-4d01-4a83-97cc-2562ddb8b8e9" />
-) |  ![manager](<img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/15cc45a7-c5c5-40b4-96bc-642cfa01c8b9" />
-) |  ![profile](<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/a3d8f83b-e43d-4cfa-88a2-3eae13ac046a" />
-) |
+| ![login](https://github.com/user-attachments/assets/81fb9114-d6c5-4a50-bbfb-08e5f3d0193d) |  ![add](https://github.com/user-attachments/assets/ff900be6-4d01-4a83-97cc-2562ddb8b8e9) |  ![manager](https://github.com/user-attachments/assets/15cc45a7-c5c5-40b4-96bc-642cfa01c8b9) |  ![profile](https://github.com/user-attachments/assets/a3d8f83b-e43d-4cfa-88a2-3eae13ac046a) |
 
 
 
