@@ -40,6 +40,17 @@ A Flutter-based task management system with employee and manager roles, built wi
 ## 📸 Screenshots & recordings
 <img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/63ee9cf2-c315-4efe-bc48-3f9095381db5" />
 
+<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/e8b2d13a-73b4-4e07-8cb9-d3b8b699947d" />
+
+<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/9db63839-fb4d-429a-996c-84d72813176f" />
+
+<img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/bd4e70d6-0ab9-42a5-b134-197843412dbc" />
+
+
+
+
+
+
 https://drive.google.com/file/d/1hikuYEOB6smu36bLBJw1N1mYhBLQZ8xC/view?usp=share_link
 https://drive.google.com/file/d/1evMpzvdSuq5RZXIJKR6I8zT7wKVkET19/view?usp=share_link
 https://drive.google.com/file/d/1c2x7tRQ1OhVMxQuAjgQOUcwVmS7qha7p/view
