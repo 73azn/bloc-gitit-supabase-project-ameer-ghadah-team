@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
-import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/views/manager/widgets/addemployee_bottomsheet.dart';
 
 class ManageEmployeesScreen extends StatelessWidget {
@@ -37,27 +35,12 @@ class ManageEmployeesScreen extends StatelessWidget {
           }
 
           if (state is TaskLoadedState) {
-            final tasks = state.tasks;
-
             return ListView.separated(
               padding: const EdgeInsets.all(16),
               itemCount: bloc.employees.length,
               separatorBuilder: (_, __) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final employee = bloc.employees[index];
-
-                final employeeTasks = tasks
-                    .where((t) => t.assignedTo == employee.id)
-                    .toList();
-
-                double completionPercentage = 0;
-                if (employeeTasks.isNotEmpty) {
-                  final completedTasks = employeeTasks
-                      .where((t) => t.status.toLowerCase() == 'completed')
-                      .length;
-                  completionPercentage =
-                      (completedTasks / employeeTasks.length) * 100;
-                }
 
                 return Container(
                   padding: const EdgeInsets.all(16),
@@ -100,65 +83,31 @@ class ManageEmployeesScreen extends StatelessWidget {
                             ],
                           ),
                           const Spacer(),
-                          Text(
-                            "${completionPercentage.toStringAsFixed(0)}%",
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      if (employeeTasks.isNotEmpty) ...[
-                        const SizedBox(height: 8),
-                        LinearProgressIndicator(
-                          value: completionPercentage / 100,
-                          color: Colors.green,
-                          backgroundColor: Colors.grey[300],
-                        ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          height: 100,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: employeeTasks.length,
-                            separatorBuilder: (_, __) =>
-                                const SizedBox(width: 8),
-                            itemBuilder: (context, taskIndex) {
-                              final task = employeeTasks[taskIndex];
-                              return Container(
-                                width: 150,
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(12),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.grey,
-                                      blurRadius: 4,
-                                      offset: const Offset(0, 2),
+                          IconButton(
+                            icon: const Icon(Icons.cancel, color: Colors.red),
+                            onPressed: () {
+                              showDialog(
+                                context: context,
+                                builder: (context) => AlertDialog(
+                                  title: const Text("Delete Employee"),
+                                  content: const Text(
+                                    "Are you sure you want to delete this employee?",
+                                  ),
+                                  actions: [
+                                    TextButton(
+                                      onPressed: () => Navigator.pop(context),
+                                      child: const Text("Cancel"),
                                     ),
-                                  ],
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      task.title,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      task.status,
-                                      style: TextStyle(
-                                        color:
-                                            task.status.toLowerCase() ==
-                                                'completed'
-                                            ? Colors.green
-                                            : Colors.orange,
+                                    TextButton(
+                                      onPressed: () {
+                                        bloc.add(
+                                          DeleteEmployeeEvent(employee.id),
+                                        );
+                                        Navigator.pop(context);
+                                      },
+                                      child: const Text(
+                                        "Delete",
+                                        style: TextStyle(color: Colors.red),
                                       ),
                                     ),
                                   ],
@@ -166,8 +115,8 @@ class ManageEmployeesScreen extends StatelessWidget {
                               );
                             },
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ],
                   ),
                 );
@@ -175,7 +124,7 @@ class ManageEmployeesScreen extends StatelessWidget {
             );
           }
 
-          return const SizedBox.shrink();
+          return const SizedBox();
         },
       ),
       floatingActionButton: FloatingActionButton.extended(

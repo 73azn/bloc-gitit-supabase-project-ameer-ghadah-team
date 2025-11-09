@@ -25,3 +25,15 @@ class TaskErrorState extends ManagerState {
   @override
   List<Object?> get props => [msg];
 }
+
+class EmployeeAddingState extends ManagerState {}
+
+class EmployeeAddedState extends ManagerState {}
+
+class EmployeeErrorState extends ManagerState {
+  final String msg;
+  const EmployeeErrorState(this.msg);
+
+  @override
+  List<Object?> get props => [msg];
+}

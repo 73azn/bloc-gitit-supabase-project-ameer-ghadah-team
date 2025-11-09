@@ -3,9 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:task_management/common/shimmers/shimmers.dart';
 import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
-import 'package:task_management/views/manager/screens/all_tasks.dart';
-import 'package:task_management/views/manager/screens/manage_employee_screen.dart';
-import 'package:task_management/views/manager/widgets/bottom_sheet.dart';
 import 'package:task_management/common/widgets/task_card.dart';
 
 class ManagerScreen extends StatelessWidget {
@@ -16,7 +13,7 @@ class ManagerScreen extends StatelessWidget {
     final bloc = context.read<ManagerBloc>();
 
     bloc.add(LoadTasksEvent());
-    //bloc.add(LoadEmployeesEvent());
+    bloc.add(LoadEmployeesEvent());
 
     return Scaffold(
       backgroundColor: const Color(0xFFF0F0F0),
@@ -236,22 +233,7 @@ class ManagerScreen extends StatelessWidget {
                                   const SizedBox(width: 12),
                               itemBuilder: (context, index) {
                                 final employee = bloc.employees[index];
-                                final employeeTasks = state.tasks
-                                    .where((t) => t.assignedTo == employee.id)
-                                    .toList();
-                                double employeeCompletion = 0;
-                                if (employeeTasks.isNotEmpty) {
-                                  final doneTasks = employeeTasks
-                                      .where(
-                                        (t) =>
-                                            t.status.toLowerCase() ==
-                                            'completed',
-                                      )
-                                      .length;
-                                  employeeCompletion =
-                                      (doneTasks / employeeTasks.length) * 100;
-                                }
-
+                               
                                 return Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -274,19 +256,6 @@ class ManagerScreen extends StatelessWidget {
                                                 )
                                               : null,
                                         ),
-                                        if (employeeTasks.isNotEmpty)
-                                          CircleAvatar(
-                                            radius: 10,
-                                            backgroundColor: Colors.green,
-                                            child: Text(
-                                              "${employeeCompletion.toStringAsFixed(0)}%",
-                                              style: const TextStyle(
-                                                fontSize: 10,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ),
                                       ],
                                     ),
                                     const SizedBox(height: 6),

@@ -133,4 +133,27 @@ abstract class MainUserUtils {
       return null;
     }
   }
+
+  static Future<void> updateFullName(BuildContext context, String newName) async {
+  final currentUser = GetIt.I.get<MainUser>().profile;
+
+  try {
+    Loading().show(context: context);
+
+    await supabase
+        .from('profiles')
+        .update({'full_name': newName})
+        .eq('id', currentUser.id);
+
+    currentUser.fullName = newName;
+
+    Loading().hide(context: context);
+    Utils.snackBar(context, "Full name updated successfully ✅");
+  } catch (e) {
+    Loading().hide(context: context);
+    Utils.snackBar(context, "Error updating name: $e");
+  }
+}
+
+
 }

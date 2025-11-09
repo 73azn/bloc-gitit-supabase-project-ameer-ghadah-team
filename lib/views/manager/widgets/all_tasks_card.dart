@@ -145,7 +145,6 @@ class AllTasksCard extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Task info
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

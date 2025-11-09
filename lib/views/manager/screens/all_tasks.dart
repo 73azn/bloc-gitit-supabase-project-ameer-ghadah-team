@@ -4,7 +4,6 @@ import 'package:task_management/core/models/tasks/tasks_model.dart';
 import 'package:task_management/presenters/bloc/manager/bloc/manager_bloc.dart';
 import 'package:task_management/views/manager/widgets/all_tasks_card.dart';
 import 'package:task_management/views/manager/widgets/bottom_sheet.dart';
-import 'package:task_management/common/widgets/task_card.dart';
 
 class AllTasksScreen extends StatelessWidget {
   final List<TasksModel> tasks;
@@ -22,72 +21,6 @@ class AllTasksScreen extends StatelessWidget {
       builder: (context) => BlocProvider.value(
         value: context.read<ManagerBloc>(),
         child: const AddTaskBottomSheet(),
-      ),
-    );
-  }
-
-  void _showEditTaskDialog(BuildContext context, TasksModel task) {
-    final titleController = TextEditingController(text: task.title);
-    final descController = TextEditingController(text: task.description);
-
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Edit Task'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleController,
-              decoration: const InputDecoration(labelText: 'Title'),
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              controller: descController,
-              decoration: const InputDecoration(labelText: 'Description'),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              final updatedTask = task.copyWith(
-                title: titleController.text,
-                description: descController.text,
-              );
-              context.read<ManagerBloc>().add(UpdateTaskEvent(updatedTask));
-              Navigator.pop(context);
-            },
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _confirmDelete(BuildContext context, String taskId) {
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Delete Task'),
-        content: const Text('Are you sure you want to delete this task?'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () {
-              context.read<ManagerBloc>().add(DeleteTaskEvent(taskId));
-              Navigator.pop(context);
-            },
-            child: const Text('Delete'),
-          ),
-        ],
       ),
     );
   }
@@ -127,22 +60,7 @@ class AllTasksScreen extends StatelessWidget {
                 return Stack(
                   children: [
                     AllTasksCard(task: task),
-                    // Positioned(
-                    //   top: 8,
-                    //   right: 8,
-                    //   child: Row(
-                    //     children: [
-                    //       IconButton(
-                    //         icon: const Icon(Icons.edit, color: Colors.grey),
-                    //         onPressed: () => _showEditTaskDialog(context, task),
-                    //       ),
-                    //       IconButton(
-                    //         icon: const Icon(Icons.delete, color: Colors.grey),
-                    //         onPressed: () => _confirmDelete(context, task.id),
-                    //       ),
-                    //     ],
-                    //   ),
-                    // ),
+                 
                   ],
                 );
               },

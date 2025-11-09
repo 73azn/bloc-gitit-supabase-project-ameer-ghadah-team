@@ -47,3 +47,27 @@ class LoadEmployeesEvent extends ManagerEvent {}
 class LoadingEmployeesEvent extends ManagerEvent {}
 
 class LoadingManagerEvent extends ManagerEvent {}
+
+class AddEmployeeEvent extends ManagerEvent {
+  final String email;
+  final String password;
+  final String? fullName;
+
+  const AddEmployeeEvent({
+    required this.email,
+    required this.password,
+    this.fullName,
+  });
+
+  @override
+  List<Object?> get props => [email, password, fullName];
+}
+
+class DeleteEmployeeEvent extends ManagerEvent {
+  final String employeeId;
+  const DeleteEmployeeEvent(this.employeeId);
+
+  @override
+  List<Object?> get props => [employeeId];
+}
+

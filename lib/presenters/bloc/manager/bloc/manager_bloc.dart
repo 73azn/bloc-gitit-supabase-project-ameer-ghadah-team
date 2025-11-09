@@ -7,6 +7,7 @@ import 'package:task_management/common/main_user_utils.dart';
 import 'package:task_management/core/models/main_user/mainuser.dart';
 import 'package:task_management/core/models/profile/profile_model.dart';
 import 'package:task_management/core/models/tasks/tasks_model.dart';
+import 'package:task_management/presenters/supabase/auth_service.dart';
 import 'package:task_management/presenters/supabase/employee_service.dart';
 import 'package:task_management/presenters/supabase/task_service.dart';
 
@@ -33,6 +34,37 @@ class ManagerBloc extends Bloc<ManagerEvent, ManagerState> {
 
     on<ChangeTaskStatusEvent>(_onChangeStatus);
     on<LoadingManagerEvent>(_updateManagerDashBoard);
+
+    Future<void> _onAddEmployee(
+    AddEmployeeEvent event,
+    Emitter<ManagerState> emit,
+  ) async {
+    emit(EmployeeAddingState());
+    try {
+      await employeeService.addEmployee(
+        email: event.email,
+        password: event.password,
+        fullName: event.fullName,
+      );
+
+      emit(EmployeeAddedState());
+      add(LoadEmployeesEvent()); 
+    } catch (e) {
+      emit(EmployeeErrorState(e.toString()));
+    }
+  }
+
+on<DeleteEmployeeEvent>((event, emit) async {
+  try {
+    await employeeService.deleteEmployee(event.employeeId);
+    employees.removeWhere((e) => e.id == event.employeeId);
+    emit(EmployeeAddedState()); 
+  } catch (e) {
+    emit(EmployeeErrorState(e.toString()));
+  }
+});
+
+
   }
 
   FutureOr<void> _updateManagerDashBoard(event, emit) async {
