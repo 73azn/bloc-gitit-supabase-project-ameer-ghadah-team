@@ -39,23 +39,13 @@ A Flutter-based task management system with employee and manager roles, built wi
 
 ## 📸 Screenshots & recordings
 
-<table>
-  <tr>
-    <td>
-      <img src="<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/cd92b2ad-2913-4271-b82a-d6dc78e4324e" />
-" alt="Kitten 1" width="300">
-    </td>
-    <td>
-      <img src="<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/2ec2e606-a40f-4f4b-94ef-fb00467cb861" />
-" alt="Kitten 2" width="300">
-    </td>
-    <td>
-      <<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/d3c4a510-b5a1-45cd-8bd8-f217ec1e64e1" />
-" alt="Kitten 3" width="300">
-    </td>
-  </tr>
-</table>
-
+| Login Screen | Add employee | Employee dashboard | Profile |
+| :---: | :---: | :---: | :---: |
+| ![login](<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/81fb9114-d6c5-4a50-bbfb-08e5f3d0193d" />
+) |  ![add](<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/ff900be6-4d01-4a83-97cc-2562ddb8b8e9" />
+) |  ![manager](<img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/15cc45a7-c5c5-40b4-96bc-642cfa01c8b9" />
+) |  ![profile](<img width="1206" height="2622" alt="image" src="https://github.com/user-attachments/assets/a3d8f83b-e43d-4cfa-88a2-3eae13ac046a" />
+) |
 
 
 
