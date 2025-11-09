@@ -3,20 +3,21 @@ A Flutter-based task management system with employee and manager roles, built wi
 
 
 ## 🚀 Features
-Manager
-	•	🧑‍💼 Manage Employees: Add, view, and delete employees.
-	•	📝 Task Management: Create, update, delete, and track tasks.
-	•	📊 Progress Tracking: View completion percentage of tasks.
-Employee
-	•	✅ View Tasks: See assigned tasks.
-	•	🖊 Update Status: Mark tasks as completed or in progress.
 
-🌍 Common
-	•	🔐 Authentication – Secure login and signup via Supabase
-	•	💾 Cloud Backend – Supabase for database, authentication.
-	•	✨ Shimmer Effects – Smooth loading placeholders for a polished experience
-	•	🧩 Custom Widgets – Reusable UI components for clean design
-	•	🧠 Extensions – Helpful utilities and shortcuts for Flutter widgets
+	- 🧑‍💼 Manage Employees: Add, view, and delete employees.
+	- 📝 Task Management: Create, update, delete, and track tasks.
+	- 📊 Progress Tracking: View completion percentage of tasks.
+	- ✅ View Tasks: See assigned tasks.
+	- 🖊 Update Status: Mark tasks as completed or in progress.
+	- 🔐 Authentication – Secure login and signup via Supabase
+	- 💾 Cloud Backend – Supabase for database, authentication.
+	- ✨ Shimmer Effects – Smooth loading placeholders for a polished experience.
+	- 🧩 Custom Widgets – Reusable UI components for clean design.
+	- 🧠 Extensions – Helpful utilities and shortcuts for Flutter widgets.
+	- ⏰ A pg_cron job in Supabase automatically cancels expired tasks.
+	- ❄️ Freezed model/ Freezed with bloc.
+	- Supabase Bucket (for saving user avatars).
+	- 📸 Image Picker.
 
 
 ## 🛠 Tech Stack
@@ -39,7 +40,9 @@ Employee
 ## 📸 Screenshots & recordings
 <img width="1170" height="2532" alt="image" src="https://github.com/user-attachments/assets/63ee9cf2-c315-4efe-bc48-3f9095381db5" />
 
-
+https://drive.google.com/file/d/1hikuYEOB6smu36bLBJw1N1mYhBLQZ8xC/view?usp=share_link
+https://drive.google.com/file/d/1evMpzvdSuq5RZXIJKR6I8zT7wKVkET19/view?usp=share_link
+https://drive.google.com/file/d/1c2x7tRQ1OhVMxQuAjgQOUcwVmS7qha7p/view
 
 ## 🔗 Navigation Routes
 	•	/auth/login – Login screen
