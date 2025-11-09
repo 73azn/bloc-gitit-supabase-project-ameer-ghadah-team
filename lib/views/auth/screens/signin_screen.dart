@@ -27,6 +27,7 @@ class SigninScreen extends StatelessWidget {
                 : '/employee',
           );
         } else if (state is AuthFailureState) {
+          Loading().hide(context: context);
           Utils.snackBar(context, state.error, isError: true);
         }
       },
