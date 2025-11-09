@@ -28,7 +28,6 @@ A Flutter-based task management system with employee and manager roles, built wi
 	•	GetIt – Dependency injection
 
 
-## 📁 Project Structure
 
 
 ## 🔧 Installation
